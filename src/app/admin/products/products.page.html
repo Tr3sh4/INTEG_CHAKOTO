@@ -1,0 +1,270 @@
+<ion-content class="admin-products" fullscreen>
+  <!-- ============================================
+       SIDEBAR NAVIGATION
+       ============================================ -->
+  <div class="sidebar" [class.open]="menuOpen">
+    <!-- Sidebar Header with Profile -->
+    <div class="sidebar-header">
+      <!-- Profile Section - for admin -->
+      <div class="profile-section">
+  <div class="profile-avatar">
+    <ion-icon name="person-circle-outline"></ion-icon>
+  </div>
+  <div class="profile-info">
+    <span class="profile-label">Administrator</span>
+    <h2 class="profile-name">{{currentUser?.name || 'Admin'}}</h2>
+    <p class="profile-id" *ngIf="currentUser?.id">ID: {{currentUser?.id}}</p>
+  </div>
+      </div>
+      <button class="menu-close-btn" (click)="toggleMenu()">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- Navigation Links -->
+    <ul class="nav-links">
+      <li>
+        <a href="/admin/products" [class.active-link]="currentPage === 'products'">
+          <ion-icon name="fast-food-outline"></ion-icon>
+          <span>Products</span>
+        </a>
+      </li>
+      <li>
+        <a href="/admin/orders" [class.active-link]="currentPage === 'orders'">
+          <ion-icon name="receipt-outline"></ion-icon>
+          <span>Orders</span>
+        </a>
+      </li>
+      <li>
+        <a href="/admin/users" [class.active-link]="currentPage === 'users'">
+          <ion-icon name="people-outline"></ion-icon>
+          <span>Users</span>
+        </a>
+      </li>
+      <li class="separator"></li>
+    </ul>
+
+    <!-- Bottom Links -->
+    <div class="bottom-links">
+      <button (click)="logout()" class="logout-btn">
+      <ion-icon name="log-out-outline"></ion-icon>
+      Logout
+    </button>
+    </div>
+  </div>
+
+  <!-- ============================================
+       MAIN CONTENT AREA
+       ============================================ -->
+  <div class="main-content">
+    <!-- Page Header -->
+    <div class="admin-header">
+      <!-- Header Top Row -->
+      <div class="header-top">
+        <button class="hamburger-menu" (click)="toggleMenu()" [class.active]="menuOpen">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="header-info">
+          <h1>Products Management</h1>
+          <p>Manage your product catalog</p>
+        </div>
+
+        <button class="add-btn" (click)="openAddModal()">
+          <ion-icon name="add-outline"></ion-icon>
+          <span>Add Product</span>
+        </button>
+      </div>
+
+      <!-- Search and Filters -->
+      <div class="controls">
+        <div class="search-bar">
+          <ion-icon name="search-outline" class="search-icon"></ion-icon>
+          <input type="text" placeholder="Search products..." [(ngModel)]="searchText" />
+        </div>
+
+        <select class="filter-select" [(ngModel)]="filterCategory">
+          <option *ngFor="let cat of categories" [value]="cat">{{cat}}</option>
+        </select>
+
+        <button class="view-toggle" (click)="toggleViewMode()">
+          <ion-icon [name]="viewMode === 'grid' ? 'list-outline' : 'grid-outline'"></ion-icon>
+        </button>
+      </div>
+
+      <!-- Product Count -->
+      <div class="product-count">
+        {{getFilteredProducts().length}} Products
+      </div>
+    </div>
+
+    <!-- ============================================
+         PRODUCTS DISPLAY AREA
+         ============================================ -->
+    
+    <!-- Grid View -->
+    <div class="products-container" *ngIf="viewMode === 'grid' && getFilteredProducts().length > 0">
+      <div class="products-grid">
+        <div class="product-card" *ngFor="let product of getFilteredProducts()">
+          <!-- Product Image -->
+          <div class="product-image-container">
+            <img [src]="product.image" [alt]="product.name" />
+            
+            <!-- Badges -->
+            <div class="badges">
+              <span class="badge featured" *ngIf="product.featured">
+                <ion-icon name="star"></ion-icon>
+              </span>
+              <span class="badge popular" *ngIf="product.popular">
+                <ion-icon name="flame"></ion-icon>
+              </span>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+              <button class="action-btn edit" (click)="openEditModal(product)">
+                <ion-icon name="create-outline"></ion-icon>
+              </button>
+              <button class="action-btn delete" (click)="deleteProduct(product)">
+                <ion-icon name="trash-outline"></ion-icon>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Product Info -->
+          <div class="product-info">
+            <h3>{{product.name}}</h3>
+            <p class="description">{{product.description}}</p>
+            
+            
+            <div class="footer-row">
+              <span class="price">₱{{product.price}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- List View -->
+    <div class="products-container" *ngIf="viewMode === 'list' && getFilteredProducts().length > 0">
+      <div class="products-list">
+        <div class="product-list-item" *ngFor="let product of getFilteredProducts()">
+          <img [src]="product.image" [alt]="product.name" class="list-image" />
+          
+          <div class="list-details">
+            <div class="list-header">
+              <h3>{{product.name}}</h3>
+              <ion-icon name="star" *ngIf="product.featured" class="badge-icon featured"></ion-icon>
+              <ion-icon name="flame" *ngIf="product.popular" class="badge-icon popular"></ion-icon>
+            </div>
+            <p class="description">{{product.description}}</p>
+            <div class="list-meta">
+              <span class="category-tag">{{product.category}}</span>
+              <span class="stock">Stock: {{product.stock}}</span>
+            </div>
+          </div>
+          
+          <div class="list-actions">
+            <span class="price">₱{{product.price}}</span>
+            <div class="action-buttons-list">
+              <button class="action-btn-small edit" (click)="openEditModal(product)">
+                <ion-icon name="create-outline"></ion-icon>
+                <span>Edit</span>
+              </button>
+              <button class="action-btn-small delete" (click)="deleteProduct(product)">
+                <ion-icon name="trash-outline"></ion-icon>
+                <span>Delete</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="getFilteredProducts().length === 0">
+      <ion-icon name="cube-outline" class="empty-icon"></ion-icon>
+      <h3>No products found</h3>
+      <p>Try adjusting your search or filters</p>
+    </div>
+  </div>
+
+  <!-- ============================================
+       ADD/EDIT PRODUCT MODAL
+       ============================================ -->
+  <div class="modal-overlay" [class.show]="showModal" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h2>{{editingProduct ? 'Edit Product' : 'Add New Product'}}</h2>
+        <button class="close-btn" (click)="closeModal()">
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <!-- Product Name -->
+        <div class="form-group">
+          <label>Product Name *</label>
+          <input type="text" [(ngModel)]="formData.name" placeholder="Enter product name" />
+        </div>
+
+        <!-- Image URL -->
+        <div class="form-group">
+          <label>Image URL *</label>
+          <input type="url" [(ngModel)]="formData.image" placeholder="https://example.com/image.jpg" />
+        </div>
+
+        <!-- Price and Category Row -->
+        <div class="form-row">
+          <div class="form-group">
+            <label>Price (₱) *</label>
+            <input type="number" [(ngModel)]="formData.price" min="0" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Category *</label>
+            <select [(ngModel)]="formData.category">
+              <option *ngFor="let cat of categories" [value]="cat" [disabled]="cat === 'All'">{{cat}}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label>Description *</label>
+          <textarea [(ngModel)]="formData.description" placeholder="Enter product description" rows="3"></textarea>
+        </div>
+
+        <!-- Featured and Popular Checkboxes -->
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="formData.featured" />
+            <ion-icon name="star" [class.checked]="formData.featured"></ion-icon>
+            <span>Featured</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="formData.popular" />
+            <ion-icon name="flame" [class.checked]="formData.popular"></ion-icon>
+            <span>Popular</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="closeModal()">
+          <span>Cancel</span>
+        </button>
+        <button class="btn-primary" (click)="handleSubmit()">
+          <ion-icon name="save-outline"></ion-icon>
+          <span>{{editingProduct ? 'Update Product' : 'Add Product'}}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</ion-content>

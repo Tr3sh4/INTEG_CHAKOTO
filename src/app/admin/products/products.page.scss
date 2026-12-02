@@ -1,0 +1,1581 @@
+// ============================================
+// ADMIN PRODUCTS PAGE STYLES
+// ============================================
+
+.admin-products {
+  --ion-background-color: #F7F5F0;
+  position: relative;
+  min-height: 100vh;
+
+  // ============================================
+  // SIDEBAR NAVIGATION
+  // ============================================
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background-color: #FFFFFF;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+    padding: 0;
+    box-shadow: none;
+    overflow-y: auto;
+    
+    &.open {
+      transform: translateX(0);
+      box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+    }
+
+    // Sidebar Header
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      background-color: #FFFFFF;
+      border-bottom: 1px solid #F0F0F0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      
+      .app-branding {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      
+      .logo-button {
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        
+        .logo {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          object-fit: cover;
+          border: 2px solid #E0E0E0;
+        }
+      }
+      
+      .app-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #4B3832;
+        margin: 0;
+      }
+      
+      .menu-close-btn {
+        font-size: 24px;
+        color: #4B3832;
+        padding: 8px;
+        border: 1px solid #E0E0E0;
+        border-radius: 8px;
+        background: transparent;
+        cursor: pointer;
+        transition: all 0.2s;
+        
+        &:hover {
+          background-color: #F7F5F0;
+        }
+      }
+    }
+    
+    .sidebar-divider {
+      height: 1px;
+      background-color: #F0F0F0;
+      margin: 0;
+    }
+
+    // Navigation Links
+    .nav-links {
+      list-style: none;
+      padding: 16px;
+      margin: 0;
+
+      li {
+        margin-bottom: 4px;
+        
+        &.separator {
+          height: 1px;
+          background-color: #F0F0F0;
+          margin: 12px 0;
+        }
+        
+        a {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 12px 16px;
+          text-decoration: none;
+          color: #4B3832;
+          font-size: 0.95rem;
+          font-weight: 500;
+          transition: all 0.2s ease;
+          border-radius: 10px;
+
+          &.active-link { 
+            background-color: #4B3832;
+            color: #FFFFFF;
+            font-weight: 600;
+            
+            ion-icon {
+              color: #FFFFFF;
+            }
+          }
+          
+          ion-icon {
+            font-size: 1.4rem;
+            color: #4B3832;
+            flex-shrink: 0;
+          }
+          
+          span {
+            flex: 1;
+          }
+
+          &:hover:not(.active-link) {
+            background-color: #F7F5F0;
+          }
+        }
+      }
+    }
+    
+    // Bottom Links
+    .bottom-links {
+      margin-top: auto;
+      padding: 16px;
+      border-top: 1px solid #F0F0F0;
+      
+      a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        color: #C8996C;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+        border-radius: 10px;
+        transition: all 0.2s;
+        
+        ion-icon {
+          font-size: 1.4rem;
+          flex-shrink: 0;
+        }
+        
+        &:hover {
+          background-color: rgba(200, 153, 108, 0.1);
+        }
+      }
+    }
+  }
+.logout-btn {
+    width: 230px;
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    color: #654628;
+    background: none;
+    border: none;
+    font-weight: 500;
+    font-size: 1.05em;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    
+    ion-icon {
+      font-size: 1.3em;
+      margin-right: 15px;
+    }
+    
+    &:hover {
+      background-color: rgba(255, 0, 0, 0.404);
+    }
+  }
+// Profile Section Styles
+.profile-section {
+  display: flex;
+  align-items: center;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  // Add subtle gradient background
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(139, 115, 85, 0.1) 0%, rgba(93, 64, 55, 0.05) 100%);
+    z-index: -1;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+  }
+}
+
+.profile-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  margin-right: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  flex-shrink: 0;
+  border: 2px solid rgba(139, 115, 85, 0.2);
+
+  // Add subtle gradient to avatar
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(139, 115, 85, 0.1) 0%, rgba(93, 64, 55, 0.05) 100%);
+    border-radius: 50%;
+    z-index: 0;
+  }
+  
+  ion-icon {
+    font-size: 32px;
+    color: #8B7355;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  min-width: 0; // Prevents text overflow
+
+  .profile-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: #A67C52;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    opacity: 0.8;
+  }
+
+  .profile-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #5D4037;
+    margin: 0 0 4px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .profile-id {
+    font-size: 0.75rem;
+    color: #8B7355;
+    margin: 0;
+    opacity: 0.8;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .profile-section {
+    padding: 0.8rem;
+    
+    .profile-avatar {
+      width: 40px;
+      height: 40px;
+      margin-right: 10px;
+      
+      ion-icon {
+        font-size: 24px;
+      }
+    }
+    
+    .profile-info {
+      .profile-name {
+        font-size: 0.9rem;
+      }
+      
+      .profile-id {
+        font-size: 0.7rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-section {
+    padding: 0.6rem;
+  }
+  
+  .profile-avatar {
+    width: 36px;
+    height: 36px;
+    margin-right: 8px;
+    
+    ion-icon {
+      font-size: 20px;
+    }
+  }
+  
+  .profile-info {
+    .profile-name {
+      font-size: 0.85rem;
+    }
+    
+    .profile-label {
+      font-size: 0.65rem;
+    }
+    
+    .profile-id {
+      font-size: 0.65rem;
+    }
+  }
+}
+
+  // ============================================
+  // MAIN CONTENT AREA
+  // ============================================
+  .main-content {
+    transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-left: 0;
+    min-height: 100vh;
+  }
+
+  // When sidebar is open
+  &.sidebar-open .main-content {
+    margin-left: 280px;
+  }
+
+  // ============================================
+  // HAMBURGER MENU BUTTON
+  // ============================================
+  .hamburger-menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 10;
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    background: #FFFFFF;
+    flex-shrink: 0;
+
+    span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background-color: #4B3832;
+      border-radius: 2px;
+      transition: all 0.3s ease-in-out;
+      transform-origin: left center;
+    }
+
+    &.active {
+      span:nth-child(1) {
+        transform: rotate(45deg) translate(2px, -2px);
+      }
+
+      span:nth-child(2) {
+        opacity: 0;
+        transform: translateX(-10px);
+      }
+
+      span:nth-child(3) {
+        transform: rotate(-45deg) translate(2px, 2px);
+      }
+    }
+
+    &:hover {
+      background-color: #F7F5F0;
+    }
+  }
+
+  // ============================================
+  // PAGE HEADER
+  // ============================================
+  .admin-header {
+    background-color: #FFFFFF;
+    padding: 24px;
+    border-bottom: 1px solid #E8E8E8;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    // Header Top Row
+    .header-top {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 24px;
+
+      .header-info {
+        flex: 1;
+        min-width: 0;
+        
+        h1 {
+          font-size: 1.75rem;
+          font-weight: 700;
+          color: #4B3832;
+          margin: 0 0 4px 0;
+        }
+
+        p {
+          font-size: 0.875rem;
+          color: #999;
+          margin: 0;
+        }
+      }
+
+      .add-btn {
+        background-color: #4B3832;
+        color: #FFFFFF;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
+        white-space: nowrap;
+        flex-shrink: 0;
+
+        ion-icon {
+          font-size: 20px;
+        }
+
+        &:hover {
+          background-color: #3A2C26;
+        }
+
+        &:active {
+          transform: scale(0.97);
+        }
+      }
+    }
+
+    // Search and Filters
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+
+      .search-bar {
+        flex: 1;
+        min-width: 250px;
+        display: flex;
+        align-items: center;
+        background-color: #F7F5F0;
+        padding: 12px 16px;
+        border-radius: 10px;
+        border: 1px solid #E8E8E8;
+
+        .search-icon {
+          font-size: 20px;
+          color: #999;
+          margin-right: 10px;
+          flex-shrink: 0;
+        }
+
+        input {
+          flex: 1;
+          border: none;
+          outline: none;
+          background: transparent;
+          font-size: 0.875rem;
+          color: #333;
+
+          &::placeholder {
+            color: #AAA;
+          }
+        }
+      }
+
+      .filter-select {
+        padding: 12px 16px;
+        border-radius: 10px;
+        border: 1px solid #E8E8E8;
+        background-color: #FFFFFF;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #4B3832;
+        cursor: pointer;
+        outline: none;
+        transition: all 0.2s;
+        
+        &:hover {
+          border-color: #4B3832;
+        }
+      }
+
+      .view-toggle {
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #E8E8E8;
+        background-color: #FFFFFF;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+
+        ion-icon {
+          font-size: 20px;
+          color: #4B3832;
+        }
+        
+        &:hover {
+          border-color: #4B3832;
+          background-color: #F7F5F0;
+        }
+      }
+    }
+
+    // Product Count
+    .product-count {
+      font-size: 0.875rem;
+      color: #666;
+      font-weight: 600;
+    }
+  }
+
+  // ============================================
+  // PRODUCTS CONTAINER
+  // ============================================
+  .products-container {
+    padding: 32px 24px;
+  }
+
+  // ============================================
+  // GRID VIEW
+  // ============================================
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+
+    .product-card {
+      background-color: #FFFFFF;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #E8E8E8;
+      transition: all 0.3s;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+      &:hover {
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transform: translateY(-4px);
+      }
+
+      .product-image-container {
+        position: relative;
+        height: 200px;
+        overflow: hidden;
+        background-color: #F7F5F0;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        .badges {
+          position: absolute;
+          top: 12px;
+          left: 12px;
+          display: flex;
+          gap: 6px;
+
+          .badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+            ion-icon {
+              font-size: 16px;
+              color: #FFFFFF;
+            }
+
+            &.featured {
+              background: linear-gradient(135deg, #C8996C 0%, #B2845E 100%);
+            }
+
+            &.popular {
+              background: linear-gradient(135deg, #FF6B6B 0%, #FF5252 100%);
+            }
+          }
+        }
+
+        .action-buttons {
+          position: absolute;
+          top: 12px;
+          right: 12px;
+          display: flex;
+          gap: 8px;
+
+          .action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s;
+
+            ion-icon {
+              font-size: 18px;
+            }
+
+            &.edit {
+              ion-icon {
+                color: #4B3832;
+              }
+              
+              &:hover {
+                background-color: #4B3832;
+                
+                ion-icon {
+                  color: #FFFFFF;
+                }
+              }
+            }
+
+            &.delete {
+              ion-icon {
+                color: #FF5252;
+              }
+              
+              &:hover {
+                background-color: #FF5252;
+                
+                ion-icon {
+                  color: #FFFFFF;
+                }
+              }
+            }
+
+            &:active {
+              transform: scale(0.9);
+            }
+          }
+        }
+      }
+
+      .product-info {
+        padding: 16px;
+
+        h3 {
+          font-size: 1rem;
+          font-weight: 700;
+          color: #4B3832;
+          margin: 0 0 6px 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .description {
+          font-size: 0.8125rem;
+          color: #999;
+          margin: 0 0 12px 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .meta-row {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 10px;
+
+          .category-tag {
+            font-size: 0.75rem;
+            color: #C8996C;
+            background-color: rgba(200, 153, 108, 0.15);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 600;
+          }
+
+          .stock {
+            font-size: 0.75rem;
+            color: #666;
+            font-weight: 600;
+          }
+        }
+
+        .footer-row {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding-top: 12px;
+          border-top: 1px solid #F0F0F0;
+
+          .price {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #4B3832;
+          }
+
+          .rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.8125rem;
+
+            ion-icon {
+              font-size: 14px;
+              color: #FFB800;
+            }
+
+            .rate {
+              font-weight: 600;
+              color: #4B3832;
+            }
+
+            .reviews {
+              color: #999;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // ============================================
+  // LIST VIEW
+  // ============================================
+  .products-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .product-list-item {
+      background-color: #FFFFFF;
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid #E8E8E8;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      transition: all 0.3s;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+      &:hover {
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transform: translateX(4px);
+      }
+
+      .list-image {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 12px;
+        flex-shrink: 0;
+        background-color: #F7F5F0;
+      }
+
+      .list-details {
+        flex: 1;
+        min-width: 0;
+
+        .list-header {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          margin-bottom: 6px;
+
+          h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #4B3832;
+            margin: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
+
+          .badge-icon {
+            font-size: 16px;
+            flex-shrink: 0;
+
+            &.featured {
+              color: #C8996C;
+            }
+
+            &.popular {
+              color: #FF6B6B;
+            }
+          }
+        }
+
+        .description {
+          font-size: 0.8125rem;
+          color: #888;
+          margin: 0 0 8px 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .list-meta {
+          display: flex;
+          gap: 16px;
+          align-items: center;
+          font-size: 0.8125rem;
+          flex-wrap: wrap;
+
+          .category-tag {
+            color: #C8996C;
+            background-color: rgba(200, 153, 108, 0.15);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 600;
+          }
+
+          .stock {
+            color: #666;
+            font-weight: 600;
+          }
+
+          .rating {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+
+            ion-icon {
+              font-size: 14px;
+              color: #FFB800;
+            }
+
+            .rate {
+              font-weight: 600;
+              color: #4B3832;
+            }
+
+            .reviews {
+              color: #999;
+            }
+          }
+        }
+      }
+
+      .list-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+        flex-shrink: 0;
+
+        .price {
+          font-size: 1.5rem;
+          font-weight: 800;
+          color: #4B3832;
+        }
+
+        .action-buttons-list {
+          display: flex;
+          gap: 8px;
+
+          .action-btn-small {
+            padding: 8px 16px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+
+            ion-icon {
+              font-size: 14px;
+            }
+
+            &.edit {
+              background-color: #4B3832;
+              color: #FFFFFF;
+
+              &:hover {
+                background-color: #3A2C26;
+              }
+
+              &:active {
+                transform: scale(0.95);
+              }
+            }
+
+            &.delete {
+              background-color: #FF5252;
+              color: #FFFFFF;
+
+              &:hover {
+                background-color: #E63946;
+              }
+
+              &:active {
+                transform: scale(0.95);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // ============================================
+  // EMPTY STATE
+  // ============================================
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    text-align: center;
+
+    .empty-icon {
+      font-size: 80px;
+      color: #D0D0D0;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #4B3832;
+      margin: 0 0 8px 0;
+    }
+
+    p {
+      font-size: 0.875rem;
+      color: #999;
+      margin: 0;
+    }
+  }
+
+  // ============================================
+  // ADD/EDIT PRODUCT MODAL
+  // ============================================
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    padding: 20px;
+
+    &.show {
+      opacity: 1;
+      pointer-events: all;
+
+      .modal-content {
+        transform: scale(1);
+      }
+    }
+
+    .modal-content {
+      background-color: #FFFFFF;
+      border-radius: 20px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: scale(0.9);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+
+      .modal-header {
+        padding: 24px;
+        border-bottom: 1px solid #F0F0F0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        background-color: #FFFFFF;
+        z-index: 10;
+
+        h2 {
+          font-size: 1.375rem;
+          font-weight: 700;
+          color: #4B3832;
+          margin: 0;
+        }
+
+        .close-btn {
+          background: none;
+          border: none;
+          cursor: pointer;
+          padding: 8px;
+          border-radius: 8px;
+          transition: all 0.2s;
+
+          ion-icon {
+            font-size: 24px;
+            color: #4B3832;
+          }
+          
+          &:hover {
+            background-color: #F7F5F0;
+          }
+        }
+      }
+
+      .modal-body {
+        padding: 24px;
+
+        .form-group {
+          margin-bottom: 20px;
+
+          label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #4B3832;
+            margin-bottom: 8px;
+          }
+
+          input,
+          select,
+          textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #E8E8E8;
+            font-size: 0.875rem;
+            outline: none;
+            font-family: inherit;
+            transition: all 0.2s;
+
+            &:focus {
+              border-color: #4B3832;
+              box-shadow: 0 0 0 3px rgba(75, 56, 50, 0.1);
+            }
+          }
+
+          textarea {
+            resize: vertical;
+            min-height: 80px;
+          }
+        }
+
+        .form-row {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+          gap: 16px;
+          margin-bottom: 20px;
+        }
+
+        .checkbox-group {
+          display: flex;
+          gap: 20px;
+          margin-bottom: 24px;
+          flex-wrap: wrap;
+
+          .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #4B3832;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.2s;
+
+            &:hover {
+              background-color: #F7F5F0;
+            }
+
+            input[type="checkbox"] {
+              width: 18px;
+              height: 18px;
+              cursor: pointer;
+            }
+
+            ion-icon {
+              font-size: 16px;
+              color: #999;
+              transition: all 0.2s;
+
+              &.checked {
+                color: #C8996C;
+              }
+            }
+          }
+        }
+      }
+
+      .modal-footer {
+        display: flex;
+        gap: 12px;
+        padding: 24px;
+        border-top: 1px solid #F0F0F0;
+        position: sticky;
+        bottom: 0;
+        background-color: #FFFFFF;
+
+        button {
+          flex: 1;
+          padding: 14px;
+          border-radius: 10px;
+          font-size: 0.95rem;
+          font-weight: 600;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          transition: all 0.2s;
+
+          ion-icon {
+            font-size: 18px;
+          }
+        }
+
+        .btn-secondary {
+          border: 1px solid #E8E8E8;
+          background-color: #FFFFFF;
+          color: #4B3832;
+
+          &:hover {
+            background-color: #F7F5F0;
+          }
+
+          &:active {
+            transform: scale(0.97);
+          }
+        }
+
+        .btn-primary {
+          border: none;
+          background-color: #4B3832;
+          color: #FFFFFF;
+
+          &:hover {
+            background-color: #3A2C26;
+          }
+
+          &:active {
+            transform: scale(0.97);
+          }
+        }
+      }
+    }
+  }
+}
+
+// ============================================
+// RESPONSIVE BREAKPOINTS
+// ============================================
+
+// Tablet (768px)
+@media (max-width: 768px) {
+  .admin-products {
+    .sidebar {
+      width: 260px;
+    }
+
+    &.sidebar-open .main-content {
+      margin-left: 0;
+    }
+
+    .admin-header {
+      padding: 20px;
+
+      .header-top {
+        flex-wrap: wrap;
+        gap: 16px;
+
+        .header-info {
+          order: 2;
+          flex: 1 1 100%;
+          
+          h1 {
+            font-size: 1.5rem;
+          }
+        }
+
+        .add-btn {
+          order: 3;
+          flex: 1 1 100%;
+          justify-content: center;
+        }
+      }
+
+      .controls {
+        .search-bar {
+          min-width: 200px;
+        }
+      }
+    }
+
+    .products-container {
+      padding: 24px 20px;
+    }
+
+    .products-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+  }
+}
+
+// Mobile (480px)
+@media (max-width: 480px) {
+  .admin-products {
+    .sidebar {
+      width: 240px;
+    }
+
+    .admin-header {
+      padding: 16px;
+
+      .header-top {
+        gap: 12px;
+
+        .header-info {
+          h1 {
+            font-size: 1.25rem;
+          }
+
+          p {
+            font-size: 0.75rem;
+          }
+        }
+
+        .add-btn {
+          padding: 12px 20px;
+          font-size: 0.875rem;
+        }
+      }
+
+      .controls {
+        gap: 10px;
+
+        .search-bar {
+          flex: 1;
+          min-width: 0;
+          padding: 10px 12px;
+        }
+
+        .filter-select,
+        .view-toggle {
+          padding: 10px;
+          font-size: 0.8125rem;
+        }
+      }
+    }
+
+    .products-container {
+      padding: 20px 16px;
+    }
+
+    .products-grid {
+      gap: 12px;
+
+      .product-card {
+        .product-image-container {
+          height: 160px;
+        }
+
+        .product-info {
+          padding: 12px;
+
+          h3 {
+            font-size: 0.875rem;
+          }
+
+          .description {
+            font-size: 0.75rem;
+          }
+
+          .footer-row {
+            .price {
+              font-size: 1.125rem;
+            }
+          }
+        }
+      }
+    }
+
+    .products-list {
+      .product-list-item {
+        padding: 12px;
+        gap: 12px;
+
+        .list-image {
+          width: 80px;
+          height: 80px;
+        }
+
+        .list-details {
+          .list-header h3 {
+            font-size: 1rem;
+          }
+        }
+
+        .list-actions {
+          .price {
+            font-size: 1.25rem;
+          }
+
+          .action-buttons-list {
+            flex-direction: column;
+            width: 100%;
+
+            .action-btn-small {
+              width: 100%;
+              justify-content: center;
+            }
+          }
+        }
+      }
+    }
+
+    .modal-overlay {
+      padding: 16px;
+
+      .modal-content {
+        .modal-header,
+        .modal-body,
+        .modal-footer {
+          padding: 20px;
+        }
+
+        .modal-header h2 {
+          font-size: 1.125rem;
+        }
+
+        .modal-body {
+          .form-row {
+            grid-template-columns: 1fr;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Extra Small Mobile (360px)
+@media (max-width: 360px) {
+  .admin-products {
+    .sidebar {
+      width: 220px;
+    }
+
+    .hamburger-menu {
+      width: 36px;
+      height: 36px;
+      padding: 6px;
+    }
+
+    .admin-header {
+      padding: 12px;
+
+      .header-top {
+        gap: 10px;
+
+        .header-info {
+          h1 {
+            font-size: 1.125rem;
+          }
+        }
+
+        .add-btn {
+          padding: 10px 16px;
+          font-size: 0.8125rem;
+        }
+      }
+
+      .controls {
+        gap: 8px;
+
+        .search-bar {
+          padding: 8px 10px;
+        }
+
+        .filter-select,
+        .view-toggle {
+          padding: 8px;
+          font-size: 0.75rem;
+        }
+      }
+    }
+
+    .products-container {
+      padding: 16px 12px;
+    }
+
+    .products-grid {
+      gap: 10px;
+
+      .product-card {
+        .product-image-container {
+          height: 140px;
+        }
+
+        .product-info {
+          padding: 10px;
+
+          h3 {
+            font-size: 0.8125rem;
+          }
+
+          .description {
+            font-size: 0.6875rem;
+          }
+
+          .footer-row {
+            .price {
+              font-size: 1rem;
+            }
+
+            .rating {
+              font-size: 0.75rem;
+            }
+          }
+        }
+      }
+    }
+
+    .products-list {
+      .product-list-item {
+        padding: 10px;
+        gap: 10px;
+
+        .list-image {
+          width: 70px;
+          height: 70px;
+        }
+
+        .list-details {
+          .list-header h3 {
+            font-size: 0.875rem;
+          }
+
+          .description {
+            font-size: 0.75rem;
+          }
+
+          .list-meta {
+            font-size: 0.75rem;
+            gap: 8px;
+          }
+        }
+
+        .list-actions {
+          .price {
+            font-size: 1.125rem;
+          }
+
+          .action-buttons-list {
+            .action-btn-small {
+              padding: 6px 12px;
+              font-size: 0.75rem;
+            }
+          }
+        }
+      }
+    }
+
+    .modal-overlay {
+      padding: 12px;
+
+      .modal-content {
+        .modal-header {
+          padding: 16px;
+
+          h2 {
+            font-size: 1rem;
+          }
+        }
+
+        .modal-body {
+          padding: 16px;
+
+          .form-group {
+            margin-bottom: 16px;
+
+            label {
+              font-size: 0.75rem;
+            }
+
+            input,
+            select,
+            textarea {
+              padding: 10px;
+              font-size: 0.75rem;
+            }
+          }
+        }
+
+        .modal-footer {
+          padding: 16px;
+
+          button {
+            padding: 12px;
+            font-size: 0.8125rem;
+          }
+        }
+      }
+    }
+  }
+}
