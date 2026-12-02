@@ -1,0 +1,153 @@
+<ion-content class="about-screen" fullscreen>
+
+  <!-- SIDEBAR -->
+<div class="sidebar" [class.open]="menuOpen">
+  <div class="sidebar-header">
+    <!-- Profile Section - matching profile page -->
+    <div class="profile-section">
+      <div class="profile-avatar">
+        <ion-icon name="person-circle-outline"></ion-icon>
+      </div>
+      <div class="profile-info">
+        <span class="profile-label">Customer</span>
+        <h2 class="profile-name">{{user?.name || 'Guest'}}</h2>
+        <p class="profile-customer-number" *ngIf="user?.customerNumber">ID: {{user.customerNumber}}</p>
+      </div>
+    </div>
+    <button class="menu-close-btn" (click)="toggleMenu()">
+      <ion-icon name="close-outline"></ion-icon>
+    </button>
+  </div>
+
+  <div class="sidebar-divider"></div>
+
+  <ul>
+    <li><a href="/home"><ion-icon name="home-outline"></ion-icon> Home</a></li>
+    <li><a href="/products"><ion-icon name="fast-food-outline"></ion-icon> Product / Menu</a></li>
+    <li><a href="/orders"><ion-icon name="receipt-outline"></ion-icon> Orders</a></li>
+    <li><a href="/profile"><ion-icon name="person-circle-outline"></ion-icon> Profile</a></li>
+    <li class="separator"></li>
+    <li><a href="/about"><ion-icon name="information-circle-outline"></ion-icon> About Our Products</a></li>
+    <li><a href="/company-history" class="active-link"><ion-icon name="time-outline"></ion-icon> Company History</a></li>
+    <li><a href="/contact"><ion-icon name="chatbox-outline"></ion-icon> Contact</a></li>
+    <li><a href="/developers"><ion-icon name="code-slash-outline"></ion-icon> Developers</a></li>
+  </ul>
+
+  <div class="bottom-links">
+    <a href="#" (click)="logout()"><ion-icon name="log-out-outline"></ion-icon> Logout</a>
+  </div>
+</div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    
+    <!-- HEADER -->
+    <header class="header">
+      <button class="hamburger" (click)="toggleMenu()" [class.active]="menuOpen">
+        <span></span><span></span><span></span>
+      </button>
+      <h1 class="header-title">Company History</h1>
+      <div class="header-spacer"></div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <div class="hero-section">
+      <div class="hero-content">
+        <div class="logo-large">
+          <img src="assets/cha-logo.png" alt="Chakoto Logo">
+        </div>
+        <h1>{{companyInfo.name}}</h1>
+        <p class="tagline">{{companyInfo.tagline}}</p>
+        <p class="founded">Proudly Serving Since {{companyInfo.founded}}</p>
+      </div>
+      <div class="hero-pattern"></div>
+    </div>
+
+    <!-- STATS SECTION -->
+    <div class="stats-section">
+      <div class="stat-item" *ngFor="let stat of stats">
+        <ion-icon [name]="stat.icon"></ion-icon>
+        <h3>{{stat.value}}</h3>
+        <p>{{stat.label}}</p>
+      </div>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section class="content-section">
+      <h2 class="section-title">Our Story</h2>
+      <div class="story-card">
+        <p class="story-text">{{companyInfo.description}}</p>
+      </div>
+    </section>
+
+    <!-- MISSION & VISION -->
+    <section class="content-section">
+      <div class="mission-vision-grid">
+        <div class="mv-card">
+          <div class="mv-icon">
+            <ion-icon name="rocket-outline"></ion-icon>
+          </div>
+          <h3>Our Mission</h3>
+          <p>{{companyInfo.mission}}</p>
+        </div>
+        
+        <div class="mv-card">
+          <div class="mv-icon">
+            <ion-icon name="eye-outline"></ion-icon>
+          </div>
+          <h3>Our Vision</h3>
+          <p>{{companyInfo.vision}}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE VALUES -->
+    <section class="content-section values-section">
+      <h2 class="section-title">Our Core Values</h2>
+      <div class="values-grid">
+        <div class="value-card" *ngFor="let value of values">
+          <div class="value-icon">
+            <ion-icon [name]="value.icon"></ion-icon>
+          </div>
+          <h4>{{value.title}}</h4>
+          <p>{{value.description}}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="content-section timeline-section">
+      <h2 class="section-title">Our Journey</h2>
+      <div class="timeline">
+        <div class="timeline-item" *ngFor="let milestone of milestones; let i = index">
+          <div class="timeline-marker">
+            <div class="timeline-icon">
+              <ion-icon [name]="milestone.icon"></ion-icon>
+            </div>
+            <div class="timeline-line" *ngIf="i < milestones.length - 1"></div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-year">{{milestone.year}}</span>
+            <h4>{{milestone.title}}</h4>
+            <p>{{milestone.description}}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="about-footer">
+      <div class="footer-logo">
+        <img src="assets/cha-logo.png" alt="Chokoto Logo">
+        <h3>Chakoto Milk Tea</h3>
+      </div>
+      <p class="footer-text">Brewing Happiness, One Cup at a Time</p>
+      <p class="footer-copyright">© {{companyInfo.founded}} Chakoto Milk Tea. All rights reserved.</p>
+    </div>
+
+    <!-- BOTTOM SPACING -->
+    <div class="bottom-space"></div>
+    
+  </div>
+
+</ion-content>

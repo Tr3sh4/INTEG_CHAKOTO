@@ -1,0 +1,178 @@
+<ion-content class="developers-screen" fullscreen>
+
+  <!-- SIDEBAR -->
+<div class="sidebar" [class.open]="menuOpen">
+  <div class="sidebar-header">
+    <!-- Profile Section - matching profile page -->
+    <div class="profile-section">
+      <div class="profile-avatar">
+        <ion-icon name="person-circle-outline"></ion-icon>
+      </div>
+      <div class="profile-info">
+        <span class="profile-label">Customer</span>
+        <h2 class="profile-name">{{user?.name || 'Guest'}}</h2>
+        <p class="profile-customer-number" *ngIf="user?.customerNumber">ID: {{user.customerNumber}}</p>
+      </div>
+    </div>
+    <button class="menu-close-btn" (click)="toggleMenu()">
+      <ion-icon name="close-outline"></ion-icon>
+    </button>
+  </div>
+
+  <div class="sidebar-divider"></div>
+
+  <ul>
+    <li><a href="/home"><ion-icon name="home-outline"></ion-icon> Home</a></li>
+    <li><a href="/products"><ion-icon name="fast-food-outline"></ion-icon> Product / Menu</a></li>
+    <li><a href="/orders"><ion-icon name="receipt-outline"></ion-icon> Orders</a></li>
+    <li><a href="/profile"><ion-icon name="person-circle-outline"></ion-icon> Profile</a></li>
+    <li class="separator"></li>
+    <li><a href="/about"><ion-icon name="information-circle-outline"></ion-icon> About Our Products</a></li>
+    <li><a href="/company-history"><ion-icon name="time-outline"></ion-icon> Company History</a></li>
+    <li><a href="/contact"><ion-icon name="chatbox-outline"></ion-icon> Contact</a></li>
+    <li><a href="/developers" class="active-link"><ion-icon name="code-slash-outline"></ion-icon> Developers</a></li>
+  </ul>
+
+  <div class="bottom-links">
+    <a href="#" (click)="logout()"><ion-icon name="log-out-outline"></ion-icon> Logout</a>
+  </div>
+</div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    
+    <!-- HEADER -->
+    <header class="header">
+      <button class="hamburger" (click)="toggleMenu()" [class.active]="menuOpen">
+        <span></span><span></span><span></span>
+      </button>
+      <h1 class="header-title">Developers</h1>
+      <div class="header-spacer"></div>
+    </header>
+    
+    <!-- HERO SECTION -->
+    <div class="hero-section">
+      <div class="hero-content">
+        <ion-icon name="code-slash-outline" class="hero-icon"></ion-icon>
+        <h1>Meet the Development Team</h1>
+        <p class="tagline">The creative minds behind Chakoto Milk Tea's digital experience</p>
+      </div>
+      <div class="hero-pattern"></div>
+    </div>
+
+    <!-- PROJECT STATS -->
+    <div class="stats-section">
+      <div class="stat-item" *ngFor="let stat of projectStats">
+        <ion-icon [name]="stat.icon"></ion-icon>
+        <h3>{{stat.value}}</h3>
+        <p>{{stat.label}}</p>
+      </div>
+    </div>
+
+    <!-- DEVELOPERS -->
+    <section class="content-section">
+      <h2 class="section-title">Our Team</h2>
+      
+      <div class="developer-card" *ngFor="let dev of developers">
+        <div class="dev-header">
+          <div class="dev-image-wrapper">
+            <img [src]="dev.image" [alt]="dev.name" class="dev-image">
+            <div class="dev-status"></div>
+          </div>
+          <div class="dev-info">
+            <h3>{{dev.name}}</h3>
+            <p class="dev-role">{{dev.role}}</p>
+          </div>
+        </div>
+        
+        <div class="dev-bio">
+          <p>{{dev.bio}}</p>
+        </div>
+        
+        <div class="dev-skills">
+          <h4>Skills & Expertise</h4>
+          <div class="skills-list">
+            <span class="skill-tag" *ngFor="let skill of dev.skills">{{skill}}</span>
+          </div>
+        </div>
+        
+        <div class="dev-social">
+          <a *ngIf="dev.social.github" [href]="dev.social.github" target="_blank" class="social-link">
+            <ion-icon name="logo-github"></ion-icon>
+          </a>
+          <a *ngIf="dev.social.linkedin" [href]="dev.social.linkedin" target="_blank" class="social-link">
+            <ion-icon name="logo-linkedin"></ion-icon>
+          </a>
+          <a *ngIf="dev.social.email" [href]="'mailto:' + dev.social.email" class="social-link">
+            <ion-icon name="mail-outline"></ion-icon>
+          </a>
+          <a *ngIf="dev.social.portfolio" [href]="dev.social.portfolio" target="_blank" class="social-link">
+            <ion-icon name="globe-outline"></ion-icon>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECH STACK -->
+    <section class="content-section tech-section">
+      <h2 class="section-title">Technology Stack</h2>
+      <p class="tech-subtitle">Built with modern and powerful technologies</p>
+      
+      <div class="tech-grid">
+        <div class="tech-card" *ngFor="let tech of techStack">
+          <ion-icon [name]="tech.icon"></ion-icon>
+          <h4>{{tech.name}}</h4>
+          <span class="tech-category">{{tech.category}}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT INFO -->
+    <section class="content-section project-section">
+      <div class="project-card">
+        <div class="project-icon">
+          <ion-icon name="rocket-outline"></ion-icon>
+        </div>
+        <h3>About This Project</h3>
+        <p>Chakoto Milk Tea App is a comprehensive mobile application designed to provide seamless ordering experience for our customers. Built with cutting-edge technologies and best practices in mobile development.</p>
+        
+        <div class="project-features">
+          <div class="feature-item">
+            <ion-icon name="checkmark-circle-outline"></ion-icon>
+            <span>User-friendly Interface</span>
+          </div>
+          <div class="feature-item">
+            <ion-icon name="checkmark-circle-outline"></ion-icon>
+            <span>Real-time Order Tracking</span>
+          </div>
+          <div class="feature-item">
+            <ion-icon name="checkmark-circle-outline"></ion-icon>
+            <span>Secure Payment System</span>
+          </div>
+          <div class="feature-item">
+            <ion-icon name="checkmark-circle-outline"></ion-icon>
+            <span>Customizable Orders</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="content-section cta-section">
+      <div class="cta-card">
+        <ion-icon name="code-working-outline" class="cta-icon"></ion-icon>
+        <h3>Interested in Joining Our Team?</h3>
+        <p>We're always looking for talented developers and designers to join our growing team.</p>
+        <a href="/contact" class="cta-button">
+          Get In Touch
+          <ion-icon name="arrow-forward-outline"></ion-icon>
+        </a>
+      </div>
+    </section>
+
+    <!-- BOTTOM SPACING -->
+    <div class="bottom-space"></div>
+    
+  </div>
+
+</ion-content>

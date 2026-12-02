@@ -1,0 +1,95 @@
+<!-- login.page.html -->
+<ion-content class="login-page" fullscreen>
+  <div class="login-container">
+    <!-- Decorative elements -->
+    <div class="decoration-1"></div>
+    <div class="decoration-2"></div>
+    <div class="decoration-3"></div>
+
+    <!-- Logo Section -->
+    <div class="logo-section">
+      <div class="logo-container">
+        <img src="assets/cha-logo.png" alt="Chakoto Milk Tea" class="logo">
+      </div>
+      <h1 class="app-title">Chakoto Milk Tea</h1>
+      <p class="app-subtitle">Sign in to your account</p>
+    </div>
+
+    <!-- Login Form -->
+    <div class="form-container">
+      <form (ngSubmit)="onLogin()">
+        <!-- Email Input -->
+        <div class="input-group">
+          <ion-item class="input-item">
+            <ion-icon name="mail-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-input 
+              type="email" 
+              placeholder="Email Address" 
+              [(ngModel)]="user.email" 
+              name="email"
+              autocomplete="email"
+              required>
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <!-- Password Input -->
+        <div class="input-group">
+          <ion-item class="input-item">
+            <ion-icon name="lock-closed-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-input 
+              [type]="showPassword ? 'text' : 'password'" 
+              placeholder="Password" 
+              [(ngModel)]="user.password" 
+              name="password"
+              autocomplete="current-password"
+              required>
+            </ion-input>
+            <ion-icon 
+              slot="end" 
+              [name]="showPassword ? 'eye-off-outline' : 'eye-outline'" 
+              class="password-toggle"
+              (click)="togglePasswordVisibility()">
+            </ion-icon>
+          </ion-item>
+        </div>
+
+        <!-- Remember Me Checkbox -->
+        <div class="remember-group">
+          <ion-checkbox [(ngModel)]="rememberMe" name="remember" color="primary"></ion-checkbox>
+          <label class="remember-label">Remember me</label>
+        </div>
+
+        <!-- Submit Button -->
+        <ion-button 
+          type="submit" 
+          expand="block" 
+          class="login-btn"
+          [disabled]="!isFormValid">
+          <ion-icon name="log-in-outline" slot="start" *ngIf="!isFormValid"></ion-icon>
+          <ion-icon name="log-in-outline" slot="start" *ngIf="isFormValid"></ion-icon>
+          SIGN IN
+        </ion-button>
+      </form>
+
+      <div class="guest-text">
+  <p>Or continue without an account:</p>
+</div>
+
+
+      <!-- Guest Login Button -->
+<div class="guest-link">
+  <p>
+    <a (click)="continueAsGuest()" class="link">Continue as Guest</a>
+  </p>
+</div>
+
+      <!-- Signup Link -->
+      <div class="signup-link">
+        <p>Don't have an account? 
+          <a (click)="navigateToSignup()" class="link">Sign Up</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</ion-content>

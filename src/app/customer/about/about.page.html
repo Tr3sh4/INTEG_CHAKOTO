@@ -1,0 +1,173 @@
+<ion-content class="about-screen" fullscreen>
+
+  <!-- SIDEBAR -->
+<div class="sidebar" [class.open]="menuOpen">
+  <div class="sidebar-header">
+    <!-- Profile Section - matching profile page -->
+    <div class="profile-section">
+      <div class="profile-avatar">
+        <ion-icon name="person-circle-outline"></ion-icon>
+      </div>
+      <div class="profile-info">
+        <span class="profile-label">Customer</span>
+        <h2 class="profile-name">{{user?.name || 'Guest'}}</h2>
+        <p class="profile-customer-number" *ngIf="user?.customerNumber">ID: {{user.customerNumber}}</p>
+      </div>
+    </div>
+    <button class="menu-close-btn" (click)="toggleMenu()">
+      <ion-icon name="close-outline"></ion-icon>
+    </button>
+  </div>
+
+  <div class="sidebar-divider"></div>
+
+  <ul>
+    <li><a href="/home"><ion-icon name="home-outline"></ion-icon> Home</a></li>
+    <li><a href="/products"><ion-icon name="fast-food-outline"></ion-icon> Product / Menu</a></li>
+    <li><a href="/orders"><ion-icon name="receipt-outline"></ion-icon> Orders</a></li>
+    <li><a href="/profile"><ion-icon name="person-circle-outline"></ion-icon> Profile</a></li>
+    <li class="separator"></li>
+    <li><a href="/about" class="active-link"><ion-icon name="information-circle-outline"></ion-icon> About Our Products</a></li>
+    <li><a href="/company-history"><ion-icon name="time-outline"></ion-icon> Company History</a></li>
+    <li><a href="/contact"><ion-icon name="chatbox-outline"></ion-icon> Contact</a></li>
+    <li><a href="/developers"><ion-icon name="code-slash-outline"></ion-icon> Developers</a></li>
+  </ul>
+
+  <div class="bottom-links">
+    <a href="#" (click)="logout()"><ion-icon name="log-out-outline"></ion-icon> Logout</a>
+  </div>
+</div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    
+    <!-- HEADER -->
+    <header class="header">
+      <button class="hamburger" (click)="toggleMenu()" [class.active]="menuOpen">
+        <span></span><span></span><span></span>
+      </button>
+      <h1 class="header-title">About Our Products</h1>
+      <div class="header-spacer"></div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <div class="hero-section">
+      <div class="hero-content">
+        <ion-icon name="fast-food-outline" class="hero-icon"></ion-icon>
+        <h1>Premium Quality Products</h1>
+        <p class="tagline">Crafted with the finest ingredients and passion for perfection</p>
+      </div>
+      <div class="hero-pattern"></div>
+    </div>
+
+    <!-- PRODUCT STATISTICS -->
+    <div class="stats-section">
+      <div class="stat-item" *ngFor="let stat of productStats">
+        <ion-icon [name]="stat.icon"></ion-icon>
+        <h3>{{stat.value}}</h3>
+        <p>{{stat.label}}</p>
+      </div>
+    </div>
+
+    <!-- PRODUCT CATEGORIES -->
+    <section class="content-section">
+      <h2 class="section-title">Our Product Categories</h2>
+      <div class="categories-grid">
+        <div class="category-card" *ngFor="let category of productCategories" [class.featured]="category.featured">
+          <div class="category-icon" [style.background-color]="category.color">
+            <ion-icon [name]="category.icon"></ion-icon>
+          </div>
+          <h3>{{category.name}}</h3>
+          <p>{{category.description}}</p>
+          <span class="product-count">{{category.productCount}} Products</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT QUALITY FEATURES -->
+    <section class="content-section features-section">
+      <h2 class="section-title">What Makes Our Products Special</h2>
+      <div class="features-grid">
+        <div class="feature-card" *ngFor="let feature of productFeatures">
+          <div class="feature-icon">
+            <ion-icon [name]="feature.icon"></ion-icon>
+          </div>
+          <h3>{{feature.title}}</h3>
+          <p>{{feature.description}}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREMIUM INGREDIENTS -->
+    <section class="content-section ingredients-section">
+      <h2 class="section-title">Premium Ingredients</h2>
+      <div class="ingredients-grid">
+        <div class="ingredient-card" *ngFor="let ingredient of ingredients">
+          <div class="ingredient-icon">
+            <ion-icon [name]="ingredient.icon"></ion-icon>
+          </div>
+          <h3>{{ingredient.name}}</h3>
+          <p>{{ingredient.description}}</p>
+          <span class="origin">Origin: {{ingredient.origin}}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT DEVELOPMENT PROCESS -->
+    <section class="content-section process-section">
+      <h2 class="section-title">From Concept to Cup</h2>
+      <div class="process-timeline">
+        <div class="process-step" *ngFor="let step of developmentProcess">
+          <div class="step-number">{{step.step}}</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <ion-icon [name]="step.icon"></ion-icon>
+            </div>
+            <h3>{{step.title}}</h3>
+            <p>{{step.description}}</p>
+            <span class="duration">Duration: {{step.duration}}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="content-section featured-section">
+      <h2 class="section-title">Featured Products</h2>
+      <div class="featured-grid">
+        <div class="featured-card" *ngFor="let product of featuredProducts" [class.bestseller]="product.bestseller">
+          <div class="featured-image">
+            <img [src]="product.image" [alt]="product.name">
+            <div class="product-badge" *ngIf="product.bestseller">
+              <ion-icon name="star"></ion-icon>
+              Bestseller
+            </div>
+          </div>
+          <div class="featured-info">
+            <span class="product-category">{{product.category}}</span>
+            <h3>{{product.name}}</h3>
+            <p>{{product.description}}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="content-section cta-section">
+      <div class="cta-card">
+        <ion-icon name="fast-food-outline" class="cta-icon"></ion-icon>
+        <h3>Ready to Explore Our Products?</h3>
+        <p>Discover our full range of premium beverages and find your perfect drink!</p>
+        <a href="/products" class="cta-button">
+          View Full Menu
+          <ion-icon name="arrow-forward-outline"></ion-icon>
+        </a>
+      </div>
+    </section>
+
+    <!-- BOTTOM SPACING -->
+    <div class="bottom-space"></div>
+    
+  </div>
+
+</ion-content>

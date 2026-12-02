@@ -1,0 +1,166 @@
+<ion-content class="contact-screen" fullscreen>
+
+  <!-- SIDEBAR -->
+<div class="sidebar" [class.open]="menuOpen">
+  <div class="sidebar-header">
+    <!-- Profile Section - matching profile page -->
+    <div class="profile-section">
+      <div class="profile-avatar">
+        <ion-icon name="person-circle-outline"></ion-icon>
+      </div>
+      <div class="profile-info">
+        <span class="profile-label">Customer</span>
+        <h2 class="profile-name">{{user?.name || 'Guest'}}</h2>
+        <p class="profile-customer-number" *ngIf="user?.customerNumber">ID: {{user.customerNumber}}</p>
+      </div>
+    </div>
+    <button class="menu-close-btn" (click)="toggleMenu()">
+      <ion-icon name="close-outline"></ion-icon>
+    </button>
+  </div>
+
+  <div class="sidebar-divider"></div>
+
+  <ul>
+    <li><a href="/home"><ion-icon name="home-outline"></ion-icon> Home</a></li>
+    <li><a href="/products"><ion-icon name="fast-food-outline"></ion-icon> Product / Menu</a></li>
+    <li><a href="/orders"><ion-icon name="receipt-outline"></ion-icon> Orders</a></li>
+    <li><a href="/profile"><ion-icon name="person-circle-outline"></ion-icon> Profile</a></li>
+    <li class="separator"></li>
+    <li><a href="/about"><ion-icon name="information-circle-outline"></ion-icon> About Our Products</a></li>
+    <li><a href="/company-history"><ion-icon name="time-outline"></ion-icon> Company History</a></li>
+    <li><a href="/contact" class="active-link"><ion-icon name="chatbox-outline"></ion-icon> Contact</a></li>
+    <li><a href="/developers"><ion-icon name="code-slash-outline"></ion-icon> Developers</a></li>
+  </ul>
+
+  <div class="bottom-links">
+    <a href="#" (click)="logout()"><ion-icon name="log-out-outline"></ion-icon> Logout</a>
+  </div>
+</div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    
+    <!-- HEADER -->
+    <header class="header">
+      <button class="hamburger" (click)="toggleMenu()" [class.active]="menuOpen">
+        <span></span><span></span><span></span>
+      </button>
+      <h1 class="header-title">Contact Us</h1>
+      <div class="header-spacer"></div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <div class="hero-section">
+      <div class="hero-content">
+        <ion-icon name="chatbubbles-outline" class="hero-icon"></ion-icon>
+        <h1>Get In Touch</h1>
+        <p class="tagline">We'd love to hear from you! Send us a message and we'll respond as soon as possible.</p>
+      </div>
+      <div class="hero-pattern"></div>
+    </div>
+
+    <!-- CONTACT INFO CARDS -->
+    <div class="contact-info-section">
+      <div class="contact-card" *ngFor="let info of contactInfo">
+        <div class="contact-icon">
+          <ion-icon [name]="info.icon"></ion-icon>
+        </div>
+        <div class="contact-details">
+          <h3>{{info.title}}</h3>
+          <a *ngIf="info.link" [href]="info.link" class="contact-link">{{info.value}}</a>
+          <p *ngIf="!info.link">{{info.value}}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT FORM -->
+    <section class="content-section">
+      <h2 class="section-title">Send Us a Message</h2>
+      <div class="form-card">
+        <form (ngSubmit)="submitContactForm()">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input 
+              type="text" 
+              id="name" 
+              [(ngModel)]="contactForm.name" 
+              name="name"
+              placeholder="Enter your full name"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input 
+              type="email" 
+              id="email" 
+              [(ngModel)]="contactForm.email" 
+              name="email"
+              placeholder="Enter your email"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input 
+              type="text" 
+              id="subject" 
+              [(ngModel)]="contactForm.subject" 
+              name="subject"
+              placeholder="What is this about?">
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea 
+              id="message" 
+              [(ngModel)]="contactForm.message" 
+              name="message"
+              rows="5"
+              placeholder="Type your message here..."
+              required></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <ion-icon name="send-outline"></ion-icon>
+            Send Message
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SOCIAL MEDIA -->
+    <section class="content-section social-section">
+      <h2 class="section-title">Follow Us</h2>
+      <p class="social-subtitle">Stay connected and get the latest updates</p>
+      <div class="social-grid">
+        <a *ngFor="let social of socialMedia" [href]="social.url" target="_blank" class="social-card">
+          <ion-icon [name]="social.icon"></ion-icon>
+          <span>{{social.name}}</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="content-section faq-section">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item" *ngFor="let faq of faqs; let i = index" [class.open]="faq.open">
+          <div class="faq-question" (click)="toggleFaq(i)">
+            <h3>{{faq.question}}</h3>
+            <ion-icon [name]="faq.open ? 'chevron-up-outline' : 'chevron-down-outline'"></ion-icon>
+          </div>
+          <div class="faq-answer" *ngIf="faq.open">
+            <p>{{faq.answer}}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM SPACING -->
+    <div class="bottom-space"></div>
+    
+  </div>
+
+</ion-content>

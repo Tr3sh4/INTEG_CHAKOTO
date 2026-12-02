@@ -1,0 +1,458 @@
+<ion-content class="cart-screen" fullscreen>
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    
+    <!-- HEADER -->
+    <header class="header">
+      <button class="back-btn" (click)="router.navigate(['/products'])">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </button>
+      <h1 class="header-title">My Cart</h1>
+      <button class="clear-btn" (click)="clearCart()" *ngIf="cartItems.length > 0">
+        <ion-icon name="trash-outline"></ion-icon>
+      </button>
+    </header>
+
+    <!-- EMPTY CART STATE -->
+    <div class="empty-cart" *ngIf="cartItems.length === 0">
+      <div class="empty-icon">
+        <ion-icon name="cart-outline"></ion-icon>
+      </div>
+      <h2>Your cart is empty</h2>
+      <p>Add some delicious items to get started!</p>
+      <button class="browse-btn" (click)="router.navigate(['/products'])">
+        <ion-icon name="search-outline"></ion-icon>
+        Browse Products
+      </button>
+    </div>
+
+    <!-- CART WITH ITEMS -->
+    <div class="cart-content" *ngIf="cartItems.length > 0">
+      
+      <!-- CART ITEMS LIST -->
+      <section class="cart-items-section">
+        <div class="section-header">
+          <h3>Cart Items</h3>
+          <span class="item-count">{{getCartCount()}} items</span>
+        </div>
+
+        <div class="cart-items-list">
+          <div class="cart-item" *ngFor="let item of cartItems">
+            <div class="item-image">
+              <img [src]="item.image" [alt]="item.name">
+            </div>
+
+            <div class="item-details">
+              <h4>{{item.name}}</h4>
+              <p class="category">{{item.category}}</p>
+              
+              <!-- Display customization options if available -->
+              <div class="item-customizations" *ngIf="item.size || item.sugar || hasToppings(item)">
+                <span class="customization" *ngIf="item.size">Size: {{item.size}}</span>
+                <span class="customization" *ngIf="item.sugar">Sugar: {{item.sugar}}</span>
+                <span class="customization" *ngIf="hasToppings(item)">
+                  Toppings: {{getToppingsString(item)}}
+                </span>
+              </div>
+              
+              <p class="price">₱{{item.price}}</p>
+            </div>
+
+            <div class="item-actions">
+              <div class="quantity-control">
+                <button class="qty-btn" (click)="decreaseQuantity(item)">
+                  <ion-icon name="remove"></ion-icon>
+                </button>
+                <span class="quantity">{{item.quantity}}</span>
+                <button class="qty-btn" (click)="increaseQuantity(item)">
+                  <ion-icon name="add"></ion-icon>
+                </button>
+              </div>
+              <p class="item-total">₱{{item.price * item.quantity}}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROMO CODE SECTION -->
+      <section class="promo-section">
+        <div class="section-header">
+          <h3>Promo Code</h3>
+        </div>
+
+        <div class="promo-input-container" *ngIf="!appliedPromo">
+          <div class="promo-input">
+            <ion-icon name="pricetag-outline"></ion-icon>
+            <input 
+              type="text" 
+              placeholder="Enter promo code" 
+              [(ngModel)]="promoCode"
+              (keyup.enter)="applyPromoCode()"
+            />
+          </div>
+          <button class="apply-btn" (click)="applyPromoCode()">
+            Apply
+          </button>
+        </div>
+
+        <div class="applied-promo" *ngIf="appliedPromo">
+          <div class="promo-badge">
+            <ion-icon name="checkmark-circle"></ion-icon>
+            <div class="promo-info">
+              <span class="promo-code">{{appliedPromo.code}}</span>
+              <span class="promo-discount">{{appliedPromo.discount}}% OFF</span>
+            </div>
+          </div>
+          <button class="remove-promo-btn" (click)="removePromo()">
+            <ion-icon name="close-circle"></ion-icon>
+          </button>
+        </div>
+
+        <div class="promo-suggestions">
+          <p class="suggestion-label">Try these codes:</p>
+          <div class="suggestion-chips">
+            <span class="chip">SAVE10</span>
+            <span class="chip">SAVE20</span>
+            <span class="chip">WELCOME15</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ORDER SUMMARY -->
+      <section class="summary-section">
+        <div class="section-header">
+          <h3>Order Summary</h3>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-row">
+            <span class="label">Subtotal</span>
+            <span class="value">₱{{getSubtotal().toFixed(2)}}</span>
+          </div>
+
+          <div class="summary-row" *ngIf="appliedPromo">
+            <span class="label discount-label">
+              <ion-icon name="pricetag"></ion-icon>
+              Discount ({{appliedPromo.discount}}%)
+            </span>
+            <span class="value discount-value">-₱{{getDiscount().toFixed(2)}}</span>
+          </div>
+
+          <div class="summary-row">
+            <span class="label">Delivery Fee</span>
+            <span class="value">₱{{getDeliveryFee().toFixed(2)}}</span>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="summary-row total-row">
+            <span class="label">Total</span>
+            <span class="value total-value">₱{{getTotal().toFixed(2)}}</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHECKOUT BUTTON -->
+      <div class="checkout-container">
+        <button class="checkout-btn" (click)="openCheckout()">
+          <ion-icon name="card-outline"></ion-icon>
+          Proceed to Checkout
+        </button>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM SPACING -->
+    <div class="bottom-space"></div>
+
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="checkout-modal-overlay" *ngIf="showCheckoutModal" (click)="closeCheckout()">
+    <div class="checkout-modal" (click)="$event.stopPropagation()">
+      
+      <!-- Order Success State -->
+      <div class="order-success" *ngIf="orderPlaced">
+        <div class="success-animation">
+          <ion-icon name="checkmark-circle"></ion-icon>
+        </div>
+        <h2>Order Placed Successfully!</h2>
+        <p class="order-number">Order #{{orderNumber}}</p>
+        <p class="success-message">Thank you for your order. We'll prepare it right away!</p>
+      </div>
+
+      <!-- Processing State -->
+      <div class="order-processing" *ngIf="isProcessingOrder && !orderPlaced">
+        <div class="spinner-container">
+          <div class="spinner"></div>
+        </div>
+        <h3>Processing your order...</h3>
+        <p>Please wait a moment</p>
+      </div>
+
+      <!-- Checkout Steps -->
+      <div class="checkout-content" *ngIf="!isProcessingOrder && !orderPlaced">
+        
+        <!-- Modal Header -->
+        <div class="modal-header">
+          <h2>Checkout</h2>
+          <button class="close-modal-btn" (click)="closeCheckout()">
+            <ion-icon name="close"></ion-icon>
+          </button>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="progress-steps">
+          <div class="step" [class.active]="checkoutStep >= 1" [class.completed]="checkoutStep > 1">
+            <div class="step-circle">
+              <ion-icon [name]="checkoutStep > 1 ? 'checkmark' : 'location'"></ion-icon>
+            </div>
+            <span class="step-label">Address</span>
+          </div>
+          <div class="step-line" [class.completed]="checkoutStep > 1"></div>
+          <div class="step" [class.active]="checkoutStep >= 2" [class.completed]="checkoutStep > 2">
+            <div class="step-circle">
+              <ion-icon [name]="checkoutStep > 2 ? 'checkmark' : 'card'"></ion-icon>
+            </div>
+            <span class="step-label">Payment</span>
+          </div>
+          <div class="step-line" [class.completed]="checkoutStep > 2"></div>
+          <div class="step" [class.active]="checkoutStep >= 3">
+            <div class="step-circle">
+              <ion-icon name="checkbox"></ion-icon>
+            </div>
+            <span class="step-label">Review</span>
+          </div>
+        </div>
+
+        <!-- Step 1: Delivery Address -->
+        <div class="checkout-step" *ngIf="checkoutStep === 1">
+          <h3 class="step-title">
+            <ion-icon name="location"></ion-icon>
+            Delivery Address
+          </h3>
+
+          <!-- Default Address Shortcut -->
+          <div class="default-address-shortcut" *ngIf="defaultAddress">
+            <button class="use-default-btn" (click)="useDefaultAddress()">
+              <ion-icon name="home-outline"></ion-icon>
+              <div class="shortcut-info">
+                <span class="shortcut-label">Use Default Address</span>
+                <span class="shortcut-preview">{{defaultAddress.label}} - {{defaultAddress.recipientName}}</span>
+              </div>
+              <ion-icon name="chevron-forward-outline"></ion-icon>
+            </button>
+          </div>
+
+          <!-- Address Form -->
+          <div class="address-form">
+            <p class="section-label">Enter Delivery Address</p>
+            
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" placeholder="Juan Dela Cruz" [(ngModel)]="deliveryAddress.name" />
+            </div>
+
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" placeholder="+63 912 345 6789" [(ngModel)]="deliveryAddress.phone" />
+            </div>
+
+            <div class="form-group">
+              <label>Street Address *</label>
+              <input type="text" placeholder="House No., Street Name" [(ngModel)]="deliveryAddress.street" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Barangay *</label>
+                <input type="text" placeholder="Barangay" [(ngModel)]="deliveryAddress.barangay" />
+              </div>
+
+              <div class="form-group">
+                <label>City *</label>
+                <input type="text" placeholder="Quezon City" [(ngModel)]="deliveryAddress.city" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Province *</label>
+                <select [(ngModel)]="deliveryAddress.province">
+                  <option value="">Select Province</option>
+                  <option value="Metro Manila">Metro Manila</option>
+                  <option value="Cavite">Cavite</option>
+                  <option value="Laguna">Laguna</option>
+                  <option value="Rizal">Rizal</option>
+                  <option value="Bulacan">Bulacan</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Postal Code *</label>
+                <input type="text" placeholder="1234" maxlength="4" [(ngModel)]="deliveryAddress.postalCode" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Delivery Notes (Optional)</label>
+              <textarea placeholder="E.g., White gate, beside 7-Eleven" [(ngModel)]="deliveryAddress.notes"></textarea>
+            </div>
+          </div>
+
+          <!-- Delivery Options -->
+          <div class="delivery-options">
+            <p class="section-label">Delivery Time</p>
+            <div class="option-card" *ngFor="let option of deliveryOptions" 
+                 [class.selected]="selectedDeliveryOption === option.id"
+                 (click)="selectDeliveryOption(option.id)">
+              <div class="option-radio">
+                <div class="radio-dot"></div>
+              </div>
+              <div class="option-info">
+                <h4>{{option.name}}</h4>
+                <p>{{option.time}}</p>
+              </div>
+              <span class="option-fee">₱{{option.fee}}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Payment Method -->
+        <div class="checkout-step" *ngIf="checkoutStep === 2">
+          <h3 class="step-title">
+            <ion-icon name="card"></ion-icon>
+            Payment Method
+          </h3>
+
+          <div class="payment-methods">
+            <div class="payment-card" *ngFor="let method of paymentMethods"
+                 [class.selected]="selectedPaymentMethod === method.id"
+                 (click)="selectPaymentMethod(method.id)">
+              <div class="payment-radio">
+                <div class="radio-dot"></div>
+              </div>
+              <div class="payment-icon">
+                <ion-icon [name]="method.icon"></ion-icon>
+              </div>
+              <div class="payment-info">
+                <h4>{{method.name}}</h4>
+                <p>{{method.description}}</p>
+              </div>
+              <ion-icon name="chevron-forward" class="forward-icon"></ion-icon>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Review Order -->
+        <div class="checkout-step" *ngIf="checkoutStep === 3">
+          <h3 class="step-title">
+            <ion-icon name="checkbox"></ion-icon>
+            Review Your Order
+          </h3>
+
+          <!-- Delivery Details -->
+          <div class="review-section">
+            <div class="review-header">
+              <ion-icon name="location"></ion-icon>
+              <span>Delivery Address</span>
+            </div>
+            <div class="review-content">
+              <h4>{{deliveryAddress.name}}</h4>
+              <p>{{deliveryAddress.phone}}</p>
+              <p class="address-text">{{deliveryAddress.street}}, {{deliveryAddress.barangay}}, {{deliveryAddress.city}}, {{deliveryAddress.province}} {{deliveryAddress.postalCode}}</p>
+              <p class="notes-text" *ngIf="deliveryAddress.notes">Note: {{deliveryAddress.notes}}</p>
+            </div>
+          </div>
+
+          <!-- Delivery Time -->
+          <div class="review-section">
+            <div class="review-header">
+              <ion-icon name="time"></ion-icon>
+              <span>Delivery Time</span>
+            </div>
+            <div class="review-content">
+              <h4>{{getDeliveryOptionDetails()?.name}}</h4>
+              <p>{{getDeliveryOptionDetails()?.time}}</p>
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="review-section">
+            <div class="review-header">
+              <ion-icon name="card"></ion-icon>
+              <span>Payment Method</span>
+            </div>
+            <div class="review-content">
+              <h4>{{getPaymentMethodDetails()?.name}}</h4>
+              <p>{{getPaymentMethodDetails()?.description}}</p>
+            </div>
+          </div>
+
+          <!-- Order Items -->
+          <div class="review-section">
+            <div class="review-header">
+              <ion-icon name="cart"></ion-icon>
+              <span>Order Items ({{getCartCount()}})</span>
+            </div>
+            <div class="review-items">
+              <div class="review-item" *ngFor="let item of cartItems">
+                <img [src]="item.image" [alt]="item.name">
+                <div class="item-info">
+                  <h4>{{item.name}}</h4>
+                  <p>Qty: {{item.quantity}}</p>
+                  <p class="item-customizations" *ngIf="item.size || item.sugar || hasToppings(item)">
+                    <span *ngIf="item.size">{{item.size}}</span>
+                    <span *ngIf="item.sugar">{{item.sugar}}</span>
+                    <span *ngIf="hasToppings(item)">{{getToppingsString(item)}}</span>
+                  </p>
+                </div>
+                <span class="item-price">₱{{item.price * item.quantity}}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Final Summary -->
+          <div class="review-section final-summary">
+            <div class="summary-line">
+              <span>Subtotal</span>
+              <span>₱{{getSubtotal().toFixed(2)}}</span>
+            </div>
+            <div class="summary-line" *ngIf="appliedPromo">
+              <span class="discount-text">Discount ({{appliedPromo.discount}}%)</span>
+              <span class="discount-text">-₱{{getDiscount().toFixed(2)}}</span>
+            </div>
+            <div class="summary-line">
+              <span>Delivery Fee</span>
+              <span>₱{{getDeliveryFee().toFixed(2)}}</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-line total-line">
+              <span>Total Amount</span>
+              <span>₱{{getTotal().toFixed(2)}}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="modal-actions">
+          <button class="back-btn" (click)="previousStep()" *ngIf="checkoutStep > 1">
+            <ion-icon name="arrow-back"></ion-icon>
+            Back
+          </button>
+          <button class="next-btn" (click)="nextStep()" *ngIf="checkoutStep < 3">
+            Continue
+            <ion-icon name="arrow-forward"></ion-icon>
+          </button>
+          <button class="confirm-btn" (click)="confirmOrder()" *ngIf="checkoutStep === 3">
+            <ion-icon name="checkmark-circle"></ion-icon>
+            Place Order
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</ion-content>

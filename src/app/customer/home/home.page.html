@@ -1,0 +1,325 @@
+<ion-content class="home-screen" fullscreen>
+
+  <!-- SIDEBAR -->
+<div class="sidebar" [class.open]="menuOpen">
+  <div class="sidebar-header">
+    <!-- Profile Section - matching profile page -->
+    <div class="profile-section">
+      <div class="profile-avatar">
+        <ion-icon name="person-circle-outline"></ion-icon>
+      </div>
+      <div class="profile-info">
+        <span class="profile-label">Customer</span>
+        <h2 class="profile-name">{{user?.name || 'Guest'}}</h2>
+        <p class="profile-customer-number" *ngIf="user?.customerNumber">ID: {{user.customerNumber}}</p>
+      </div>
+    </div>
+    <button class="menu-close-btn" (click)="toggleMenu()">
+      <ion-icon name="close-outline"></ion-icon>
+    </button>
+  </div>
+
+  <div class="sidebar-divider"></div>
+
+  <ul>
+    <li><a href="/home" class="active-link"><ion-icon name="home-outline"></ion-icon> Home</a></li>
+    <li><a href="/products"><ion-icon name="fast-food-outline"></ion-icon> Product / Menu</a></li>
+    <li><a href="/cart"><ion-icon name="cart-outline"></ion-icon> Cart</a></li>
+    <li><a href="/orders"><ion-icon name="receipt-outline"></ion-icon> Orders</a></li>
+    <li><a href="/profile"><ion-icon name="person-circle-outline"></ion-icon> Profile</a></li>
+    <li class="separator"></li>
+    <li><a href="/about"><ion-icon name="information-circle-outline"></ion-icon> About Our Products</a></li>
+    <li><a href="/company-history"><ion-icon name="time-outline"></ion-icon> Company History</a></li>
+    <li><a href="/contact"><ion-icon name="chatbox-outline"></ion-icon> Contact</a></li>
+    <li><a href="/developers"><ion-icon name="code-slash-outline"></ion-icon> Developers</a></li>
+  </ul>
+
+  <div class="bottom-links">
+    <button (click)="logout()" class="logout-btn">
+      <ion-icon name="log-out-outline"></ion-icon>
+      Logout
+    </button>
+  </div>
+</div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- HEADER -->
+    <header class="header">
+      <button class="hamburger" (click)="toggleMenu()" [class.active]="menuOpen">
+        <span></span><span></span><span></span>
+      </button>
+      <h1 class="header-title">Home</h1>
+      <button class="cart-button" (click)="navigateToCart()">
+        <ion-icon name="cart-outline"></ion-icon>
+        <span class="cart-badge" *ngIf="cartCount > 0">{{cartCount}}</span>
+      </button>
+    </header>
+
+    <!-- WELCOME BANNER -->
+    <div class="welcome-banner">
+      <div class="welcome-content">
+        <p class="greeting">Hello, Welcome! 👋</p>
+        <h2 class="tagline">What would you like<br>to drink today?</h2>
+      </div>
+      <div class="welcome-illustration">
+        <ion-icon name="cafe-outline"></ion-icon>
+      </div>
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="search-container">
+      <div class="search-bar">
+        <ion-icon name="search-outline" class="search-icon"></ion-icon>
+        <input type="text" placeholder="Search your favorite drinks..." [(ngModel)]="searchText" />
+      </div>
+      <button class="filter-btn">
+        <ion-icon name="options-outline"></ion-icon>
+      </button>
+    </div>
+
+    <!-- PROMO CARD -->
+    <div class="promo-card">
+      <div class="promo-badge">
+        <span class="discount">30% OFF</span>
+      </div>
+      <div class="promo-info">
+        <h3>Special Promo</h3>
+        <p>Buy 2 Get 1 Free on selected items</p>
+        <button class="claim-btn">Claim Now</button>
+      </div>
+      <div class="promo-visual">
+        <div class="promo-circle"></div>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <section class="category-section">
+      <div class="section-header">
+        <h3 class="section-title">Categories</h3>
+        <a href="/products" class="see-all">See All</a>
+      </div>
+
+      <div class="category-grid">
+        <button class="category-item" [class.active]="activeCategory==='All'" (click)="setCategory('All')">
+          <div class="category-icon"><ion-icon name="apps-outline"></ion-icon></div>
+          <span>All</span>
+        </button>
+
+        <button class="category-item" [class.active]="activeCategory==='Milk Tea'" (click)="setCategory('Milk Tea')">
+          <div class="category-icon"><ion-icon name="cafe-outline"></ion-icon></div>
+          <span>Milk Tea</span>
+        </button>
+
+        <button class="category-item" [class.active]="activeCategory==='Tea'" (click)="setCategory('Tea')">
+          <div class="category-icon"><ion-icon name="leaf-outline"></ion-icon></div>
+          <span>Tea</span>
+        </button>
+
+        <button class="category-item" [class.active]="activeCategory==='Chocolate'" (click)="setCategory('Chocolate')">
+          <div class="category-icon"><ion-icon name="heart-outline"></ion-icon></div>
+          <span>Chocolate</span>
+        </button>
+
+        <button class="category-item" [class.active]="activeCategory==='Snacks'" (click)="setCategory('Snacks')">
+          <div class="category-icon"><ion-icon name="fast-food-outline"></ion-icon></div>
+          <span>Snacks</span>
+        </button>
+
+        <button class="category-item" [class.active]="activeCategory==='Coffee'" (click)="setCategory('Coffee')">
+          <div class="category-icon"><ion-icon name="cafe"></ion-icon></div>
+          <span>Coffee</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="featured-section">
+      <div class="section-header">
+        <h3 class="section-title">Featured Drinks</h3>
+        <a href="#" class="see-all">See All</a>
+      </div>
+
+      <div class="featured-grid">
+        <div class="featured-card" *ngFor="let product of getFilteredFeatured()">
+          <div class="featured-badge">
+            <ion-icon name="star"></ion-icon>
+          </div>
+          <div class="featured-image">
+            <img [src]="product.image" [alt]="product.name">
+          </div>
+          <div class="featured-info">
+            <h4>{{product.name}}</h4>
+            <p class="description">{{product.description}}</p>
+            <div class="featured-footer">
+              <span class="price">₱{{product.price}}</span>
+              <button class="add-icon-btn" (click)="openProductDetails(product.id, $event)">
+                <ion-icon name="add"></ion-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POPULAR PRODUCTS -->
+<section class="popular-section">
+  <div class="section-header">
+    <h3 class="section-title">Popular Choices</h3>
+    <a href="#" class="see-all">See All</a>
+  </div>
+
+  <div class="popular-list">
+    <div class="popular-item" *ngFor="let product of getFilteredPopular()">
+      <!-- Move the popular badge to the left side of the image -->
+      <div class="popular-badge" *ngIf="product.popular">
+        <ion-icon name="flame"></ion-icon>
+      </div>
+      <div class="popular-image">
+        <img [src]="product.image" [alt]="product.name">
+      </div>
+      <div class="popular-details">
+        <h4>{{product.name}}</h4>
+        <p class="description">{{product.description}}</p>
+        <div class="popular-footer">
+          <div class="price-rating">
+            <span class="price">₱{{product.price}}</span>
+          </div>
+        </div>
+      </div>
+      <button class="add-circle-btn" (click)="openProductDetails(product.id, $event)">
+        <ion-icon name="add"></ion-icon>
+      </button>
+    </div>
+  </div>
+</section>
+
+    <!-- BOTTOM SPACING -->
+    <div class="bottom-space"></div>
+
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal-overlay" [class.show]="showModal" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()" *ngIf="selectedProduct">
+      <button class="modal-close" (click)="closeModal()">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+      
+      <div class="modal-image">
+        <img [src]="selectedProduct.image" [alt]="selectedProduct.name">
+        <div class="modal-badges">
+          <span class="badge featured" *ngIf="selectedProduct.featured">
+            <ion-icon name="star"></ion-icon>
+          </span>
+          <span class="badge popular" *ngIf="selectedProduct.popular">
+            <ion-icon name="flame"></ion-icon>
+          </span>
+        </div>
+      </div>
+      
+      <div class="modal-details">
+        <div class="modal-header">
+          <h2>{{selectedProduct.name}}</h2>
+          <span class="modal-category">{{selectedProduct.category}}</span>
+        </div>
+        
+        <p class="modal-description">{{selectedProduct.description}}</p>
+        
+        <!-- CUSTOMIZATION OPTIONS -->
+        <div class="customization-section">
+          
+          <!-- SIZE SELECTION -->
+          <div class="option-group">
+            <h3 class="option-title">Size</h3>
+            <div class="size-options">
+              <button 
+                class="size-btn" 
+                [class.active]="selectedSize === 'Small'"
+                (click)="selectSize('Small')">
+                <span class="size-label">Small</span>
+                <span class="size-price">+₱0</span>
+              </button>
+              <button 
+                class="size-btn" 
+                [class.active]="selectedSize === 'Medium'"
+                (click)="selectSize('Medium')">
+                <span class="size-label">Medium</span>
+                <span class="size-price">+₱15</span>
+              </button>
+              <button 
+                class="size-btn" 
+                [class.active]="selectedSize === 'Large'"
+                (click)="selectSize('Large')">
+                <span class="size-label">Large</span>
+                <span class="size-price">+₱25</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- SUGAR LEVEL -->
+          <div class="option-group">
+            <h3 class="option-title">Sugar Level</h3>
+            <div class="sugar-options">
+              <button 
+                class="sugar-btn"
+                *ngFor="let level of sugarLevels"
+                [class.active]="selectedSugar === level"
+                (click)="selectSugar(level)">
+                {{level}}
+              </button>
+            </div>
+          </div>
+
+          <!-- TOPPINGS -->
+          <div class="option-group">
+            <h3 class="option-title">Toppings <span class="optional">(Optional)</span></h3>
+            <div class="toppings-grid">
+              <button 
+                class="topping-item"
+                *ngFor="let topping of availableToppings"
+                [class.selected]="isToppingSelected(topping.name)"
+                (click)="toggleTopping(topping)">
+                <div class="topping-checkbox">
+                  <ion-icon name="checkmark" *ngIf="isToppingSelected(topping.name)"></ion-icon>
+                </div>
+                <div class="topping-info">
+                  <span class="topping-name">{{topping.name}}</span>
+                  <span class="topping-price">+₱{{topping.price}}</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- QUANTITY -->
+          <div class="option-group">
+            <h3 class="option-title">Quantity</h3>
+            <div class="quantity-selector">
+              <button class="qty-btn" (click)="decreaseQuantity()">
+                <ion-icon name="remove"></ion-icon>
+              </button>
+              <span class="qty-value">{{quantity}}</span>
+              <button class="qty-btn" (click)="increaseQuantity()">
+                <ion-icon name="add"></ion-icon>
+              </button>
+            </div>
+          </div>
+
+        </div>
+        
+        <div class="modal-footer">
+          <div class="modal-price">
+            <span class="price-label">Total Price</span>
+            <span class="price">₱{{calculateTotalPrice()}}</span>
+          </div>
+          <button class="modal-add-btn" (click)="addToCartFromModal(selectedProduct)">
+            <ion-icon name="cart-outline"></ion-icon>
+            <span>Add to Cart</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</ion-content>

@@ -1,0 +1,681 @@
+<!-- src/app/pages/profile/profile.page.html -->
+<ion-content class="profile-screen" fullscreen>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" [class.open]="menuOpen">
+    <div class="sidebar-header">
+      <!-- Profile Section - matching profile page -->
+      <div class="profile-section">
+        <div class="profile-avatar">
+          <ion-icon name="person-circle-outline"></ion-icon>
+        </div>
+        <div class="profile-info">
+          <span class="profile-label">Customer</span>
+          <h2 class="profile-name">{{user?.name || 'Guest'}}</h2>
+          <p class="profile-customer-number" *ngIf="user?.customerNumber">ID: {{user?.customerNumber}}</p>
+        </div>
+      </div>
+      <button class="menu-close-btn" (click)="toggleMenu()">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <ul>
+      <li><a href="/home"><ion-icon name="home-outline"></ion-icon> Home</a></li>
+      <li><a href="/products"><ion-icon name="fast-food-outline"></ion-icon> Product / Menu</a></li>
+      <li><a href="/orders"><ion-icon name="receipt-outline"></ion-icon> Orders</a></li>
+      <li><a href="/profile" class="active-link"><ion-icon name="person-circle-outline"></ion-icon> Profile</a></li>
+      <li class="separator"></li>
+      <li><a href="/about"><ion-icon name="information-circle-outline"></ion-icon> About Our Products</a></li>
+      <li><a href="/company-history"><ion-icon name="time-outline"></ion-icon> Company History</a></li>
+      <li><a href="/contact"><ion-icon name="chatbox-outline"></ion-icon> Contact</a></li>
+      <li><a href="/developers"><ion-icon name="code-slash-outline"></ion-icon> Developers</a></li>
+    </ul>
+
+    <div class="bottom-links">
+      <a href="#" (click)="logout()"><ion-icon name="log-out-outline"></ion-icon> Logout</a>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content" [class.blur-background]="showOrderDetails || showAddressForm">
+    
+    <!-- HEADER -->
+    <header class="header">
+      <button class="hamburger" (click)="toggleMenu()" [class.active]="menuOpen">
+        <span></span><span></span><span></span>
+      </button>
+      <h1 class="header-title">Profile</h1>
+      <button class="settings-button" (click)="setTab('settings')">
+        <ion-icon name="settings-outline"></ion-icon>
+      </button>
+    </header>
+
+    <!-- PROFILE HEADER -->
+    <div class="profile-header">
+      <div class="profile-banner">
+        <div class="banner-pattern"></div>
+      </div>
+      
+      <div class="profile-info-card">
+        <div class="avatar-section">
+          <div class="avatar-container">
+            <img [src]="user?.avatar || 'assets/images/default-avatar.png'" [alt]="user?.name || 'User'" class="avatar">
+            <button class="avatar-edit-btn" (click)="changeAvatar()" *ngIf="!isEditing">
+              <ion-icon name="camera"></ion-icon>
+            </button>
+          </div>
+          
+          <div class="user-basic-info">
+            <h2 *ngIf="!isEditing">{{user?.name}}</h2>
+            <input *ngIf="isEditing" type="text" [(ngModel)]="editedUser.name" class="edit-input" placeholder="Full Name" />
+            <span class="error-text" *ngIf="isEditing && formErrors.name">{{formErrors.name}}</span>
+            
+            <p class="member-tier">{{user?.tier || 'Bronze Member'}}</p>
+            <div class="points-badge">
+              <ion-icon name="trophy"></ion-icon>
+              <span>{{user?.points || 0}} Points</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="edit-profile-btn" (click)="toggleEditMode()">
+          <ion-icon [name]="isEditing ? 'checkmark' : 'create-outline'"></ion-icon>
+          <span>{{isEditing ? 'Save Changes' : 'Edit Profile'}}</span>
+        </button>
+        <button class="cancel-btn" *ngIf="isEditing" (click)="cancelEdit()">
+          <ion-icon name="close"></ion-icon>
+          <span>Cancel</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- STATS CARDS -->
+    <div class="stats-container">
+      <div class="stat-card">
+        <ion-icon name="bag-check-outline"></ion-icon>
+        <div class="stat-info">
+          <h3>{{stats.totalOrders}}</h3>
+          <p>Total Orders</p>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        <div class="stat-info">
+          <h3>{{stats.completed}}</h3>
+          <p>Completed</p>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <ion-icon name="wallet-outline"></ion-icon>
+        <div class="stat-info">
+          <h3>₱{{stats.totalSpent}}</h3>
+          <p>Total Spent</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABS NAVIGATION -->
+    <div class="tabs-container">
+      <button class="tab-btn" [class.active]="activeTab==='account'" (click)="setTab('account')">
+        <ion-icon name="person-outline"></ion-icon>
+        <span>Account</span>
+      </button>
+      
+      <button class="tab-btn" [class.active]="activeTab==='orders'" (click)="setTab('orders')">
+        <ion-icon name="receipt-outline"></ion-icon>
+        <span>Orders</span>
+      </button>
+      
+      <button class="tab-btn" [class.active]="activeTab==='addresses'" (click)="setTab('addresses')">
+        <ion-icon name="location-outline"></ion-icon>
+        <span>Addresses</span>
+      </button>
+      
+      <button class="tab-btn" [class.active]="activeTab==='settings'" (click)="setTab('settings')">
+        <ion-icon name="settings-outline"></ion-icon>
+        <span>Settings</span>
+      </button>
+    </div>
+
+    <!-- ACCOUNT TAB -->
+    <div class="tab-content" *ngIf="activeTab==='account'">
+      <div class="info-section">
+        <h3 class="section-title">Personal Information</h3>
+        
+        <div class="info-card">
+          <div class="info-item">
+            <div class="info-label">
+              <ion-icon name="person-outline"></ion-icon>
+              <span>Full Name</span>
+            </div>
+            <p *ngIf="!isEditing">{{user?.name}}</p>
+            <div *ngIf="isEditing" class="input-wrapper">
+              <input type="text" [(ngModel)]="editedUser.name" class="edit-input-field" placeholder="Enter your full name" />
+              <span class="error-text" *ngIf="formErrors.name">{{formErrors.name}}</span>
+            </div>
+          </div>
+          
+          <div class="info-divider"></div>
+          
+          <div class="info-item">
+            <div class="info-label">
+              <ion-icon name="card-outline"></ion-icon>
+              <span>Customer Number</span>
+            </div>
+            <p>{{user?.customerNumber || 'N/A'}}</p>
+          </div>
+          
+          <div class="info-divider"></div>
+          
+          <div class="info-item">
+            <div class="info-label">
+              <ion-icon name="mail-outline"></ion-icon>
+              <span>Email</span>
+            </div>
+            <p *ngIf="!isEditing">{{user?.email}}</p>
+            <div *ngIf="isEditing" class="input-wrapper">
+              <input type="email" [(ngModel)]="editedUser.email" class="edit-input-field" placeholder="Enter your email" />
+              <span class="error-text" *ngIf="formErrors.email">{{formErrors.email}}</span>
+            </div>
+          </div>
+          
+          <div class="info-divider"></div>
+          
+          <div class="info-item">
+            <div class="info-label">
+              <ion-icon name="call-outline"></ion-icon>
+              <span>Phone</span>
+            </div>
+            <p *ngIf="!isEditing">{{user?.phone}}</p>
+            <div *ngIf="isEditing" class="input-wrapper">
+              <input type="tel" [(ngModel)]="editedUser.phone" class="edit-input-field" placeholder="+63 912 345 6789" />
+              <span class="error-text" *ngIf="formErrors.phone">{{formErrors.phone}}</span>
+            </div>
+          </div>
+          
+          <div class="info-divider"></div>
+          
+          <div class="info-item">
+            <div class="info-label">
+              <ion-icon name="calendar-outline"></ion-icon>
+              <span>Birthday</span>
+            </div>
+            <p *ngIf="!isEditing">{{user?.birthday || 'Not specified'}}</p>
+            <div *ngIf="isEditing" class="input-wrapper">
+              <input type="date" [(ngModel)]="editedUser.birthday" class="edit-input-field" />
+            </div>
+          </div>
+          
+          <div class="info-divider"></div>
+          
+          <div class="info-item">
+            <div class="info-label">
+              <ion-icon name="transgender-outline"></ion-icon>
+              <span>Gender</span>
+            </div>
+            <p *ngIf="!isEditing">{{user?.gender || 'Not specified'}}</p>
+            <div *ngIf="isEditing" class="input-wrapper">
+              <select [(ngModel)]="editedUser.gender" class="edit-input-field">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="info-divider"></div>
+          
+          <div class="info-item">
+            <div class="info-label">
+              <ion-icon name="time-outline"></ion-icon>
+              <span>Member Since</span>
+            </div>
+            <p>{{user?.memberSince || 'Unknown'}}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h3 class="section-title">Account Actions</h3>
+        
+        <div class="action-card">
+          <button class="action-btn" (click)="changePassword()">
+            <div class="action-content">
+              <ion-icon name="lock-closed-outline"></ion-icon>
+              <span>Change Password</span>
+            </div>
+            <ion-icon name="chevron-forward-outline"></ion-icon>
+          </button>
+          
+          <div class="action-divider"></div>
+          
+          <button class="action-btn danger" (click)="deleteAccount()">
+            <div class="action-content">
+              <ion-icon name="trash-outline"></ion-icon>
+              <span>Delete Account</span>
+            </div>
+            <ion-icon name="chevron-forward-outline"></ion-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDERS TAB -->
+    <div class="tab-content" *ngIf="activeTab==='orders'">
+      <div class="orders-section">
+        <h3 class="section-title">Recent Orders</h3>
+        
+        <div class="orders-list">
+          <div class="order-card" *ngFor="let order of orders$ | async">
+            <div class="order-header">
+              <div class="order-id">
+                <ion-icon name="receipt-outline"></ion-icon>
+                <span>{{order.orderNumber}}</span>
+              </div>
+              <span class="order-status" [class]="order.status">
+                <ion-icon [name]="getStatusIcon(order.status)"></ion-icon>
+                {{order.status | titlecase}}
+              </span>
+            </div>
+            
+            <div class="order-details">
+              <div class="order-info-row">
+                <span class="label">Date:</span>
+                <span class="value">{{order.date}}</span>
+              </div>
+              <div class="order-info-row">
+                <span class="label">Items:</span>
+                <span class="value">{{getOrderItemsCount(order)}} items</span>
+              </div>
+              <div class="order-info-row">
+                <span class="label">Total:</span>
+                <span class="value price">₱{{order.total}}</span>
+              </div>
+            </div>
+            
+            <div class="order-actions">
+              <button class="order-action-btn" (click)="viewOrder(order)">
+                <ion-icon name="eye-outline"></ion-icon>
+                View Details
+              </button>
+              <button class="order-action-btn primary" (click)="reorder(order)" *ngIf="order.status==='delivered'">
+                <ion-icon name="refresh-outline"></ion-icon>
+                Reorder
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADDRESSES TAB -->
+    <div class="tab-content" *ngIf="activeTab==='addresses'">
+      <div class="addresses-section">
+        <div class="section-header-with-btn">
+          <h3 class="section-title">Saved Addresses</h3>
+          <button class="add-address-btn" (click)="showAddAddressForm()">
+            <ion-icon name="add"></ion-icon>
+            <span>Add New</span>
+          </button>
+        </div>
+        
+        <div class="addresses-list">
+          <div class="address-card" *ngFor="let address of addresses$ | async">
+            <div class="address-header">
+              <div class="address-label">
+                <ion-icon name="location"></ion-icon>
+                <span>{{address.label}}</span>
+              </div>
+              <span class="default-badge" *ngIf="address.isDefault">Default</span>
+            </div>
+            
+            <div class="address-details">
+              <p class="recipient-name">{{address.recipientName}}</p>
+              <p class="phone-number">{{address.phoneNumber}}</p>
+              <p class="address-text">{{getFullAddress(address)}}</p>
+              <p class="landmark" *ngIf="address.landmark"><ion-icon name="flag-outline"></ion-icon> {{address.landmark}}</p>
+            </div>
+            
+            <div class="address-actions">
+              <button class="address-action-btn" (click)="setDefaultAddress(address)" *ngIf="!address.isDefault">
+                <ion-icon name="checkmark-circle-outline"></ion-icon>
+                Set Default
+              </button>
+              <button class="address-action-btn" (click)="showEditAddressForm(address)">
+                <ion-icon name="create-outline"></ion-icon>
+                Edit
+              </button>
+              <button class="address-action-btn danger" (click)="deleteAddress(address)" *ngIf="!address.isDefault || addresses.length === 1">
+                <ion-icon name="trash-outline"></ion-icon>
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS TAB -->
+    <div class="tab-content" *ngIf="activeTab==='settings'">
+      <div class="settings-section">
+        <h3 class="section-title">Notifications</h3>
+        
+        <div class="settings-card">
+          <div class="setting-item">
+            <div class="setting-info">
+              <ion-icon name="notifications-outline"></ion-icon>
+              <div class="setting-text">
+                <h4>Push Notifications</h4>
+                <p>Receive push notifications</p>
+              </div>
+            </div>
+            <ion-toggle [(ngModel)]="settings.notifications" (ionChange)="toggleSetting('notifications')"></ion-toggle>
+          </div>
+          
+          <div class="setting-divider"></div>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <ion-icon name="mail-outline"></ion-icon>
+              <div class="setting-text">
+                <h4>Email Updates</h4>
+                <p>Get updates via email</p>
+              </div>
+            </div>
+            <ion-toggle [(ngModel)]="settings.emailUpdates" (ionChange)="toggleSetting('emailUpdates')"></ion-toggle>
+          </div>
+          
+          <div class="setting-divider"></div>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <ion-icon name="chatbubbles-outline"></ion-icon>
+              <div class="setting-text">
+                <h4>SMS Alerts</h4>
+                <p>Receive SMS notifications</p>
+              </div>
+            </div>
+            <ion-toggle [(ngModel)]="settings.smsAlerts" (ionChange)="toggleSetting('smsAlerts')"></ion-toggle>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3 class="section-title">Preferences</h3>
+        
+        <div class="settings-card">
+          <div class="setting-item">
+            <div class="setting-info">
+              <ion-icon name="bag-check-outline"></ion-icon>
+              <div class="setting-text">
+                <h4>Order Updates</h4>
+                <p>Get notified about order status</p>
+              </div>
+            </div>
+            <ion-toggle [(ngModel)]="settings.orderUpdates" (ionChange)="toggleSetting('orderUpdates')"></ion-toggle>
+          </div>
+          
+          <div class="setting-divider"></div>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <ion-icon name="pricetag-outline"></ion-icon>
+              <div class="setting-text">
+                <h4>Promotions</h4>
+                <p>Receive promotional offers</p>
+              </div>
+            </div>
+            <ion-toggle [(ngModel)]="settings.promotions" (ionChange)="toggleSetting('promotions')"></ion-toggle>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM SPACING -->
+    <div class="bottom-space"></div>
+    
+  </div>
+
+  <!-- ORDER DETAILS MODAL -->
+  <div class="modal-overlay" *ngIf="showOrderDetails" (click)="closeOrderDetails()">
+    <div class="modal-content order-details-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Order Details</h2>
+        <button class="close-modal-btn" (click)="closeOrderDetails()">
+          <ion-icon name="close"></ion-icon>
+        </button>
+      </div>
+      
+      <div class="modal-body" *ngIf="selectedOrder">
+        <!-- Order Status -->
+        <div class="order-status-section">
+          <div class="status-badge-large" [class]="selectedOrder.status">
+            <ion-icon [name]="getStatusIcon(selectedOrder.status)"></ion-icon>
+            <span>{{selectedOrder.status | titlecase}}</span>
+          </div>
+          <p class="order-id-large">{{selectedOrder.orderNumber}}</p>
+          <p class="order-date">{{selectedOrder.date}}</p>
+        </div>
+
+        <!-- Items List -->
+        <div class="items-section">
+          <h3>Order Items</h3>
+          <div class="item-card" *ngFor="let item of selectedOrder.items">
+            <div class="item-info">
+              <h4>{{item.name}}</h4>
+              <div class="item-details">
+                <span class="item-size" *ngIf="item.size">{{item.size}}</span>
+                <span class="item-quantity">Qty: {{item.quantity}}</span>
+              </div>
+              <div class="item-addons" *ngIf="item.toppings && item.toppings.length > 0">
+                <span class="addon-label">Toppings:</span>
+                <span class="addon-item" *ngFor="let topping of item.toppings">{{topping.name}}</span>
+              </div>
+            </div>
+            <div class="item-price">₱{{item.price * item.quantity}}</div>
+          </div>
+        </div>
+
+        <!-- Price Breakdown -->
+        <div class="price-section">
+          <div class="price-row">
+            <span>Subtotal</span>
+            <span>₱{{selectedOrder.subtotal}}</span>
+          </div>
+          <div class="price-row" *ngIf="selectedOrder.discount > 0">
+            <span>Discount</span>
+            <span>-₱{{selectedOrder.discount}}</span>
+          </div>
+          <div class="price-row">
+            <span>Delivery Fee</span>
+            <span>₱{{selectedOrder.deliveryFee}}</span>
+          </div>
+          <div class="price-divider"></div>
+          <div class="price-row total">
+            <span>Total</span>
+            <span>₱{{selectedOrder.total}}</span>
+          </div>
+        </div>
+
+        <!-- Delivery & Payment Info -->
+        <div class="info-section-modal">
+          <div class="info-item-modal">
+            <ion-icon name="location-outline"></ion-icon>
+            <div>
+              <p class="info-label-modal">Delivery Address</p>
+              <p class="info-value-modal">{{selectedOrder.deliveryAddress.street}}, {{selectedOrder.deliveryAddress.barangay}}, {{selectedOrder.deliveryAddress.city}}</p>
+            </div>
+          </div>
+          <div class="info-item-modal">
+            <ion-icon name="card-outline"></ion-icon>
+            <div>
+              <p class="info-label-modal">Payment Method</p>
+              <p class="info-value-modal">{{selectedOrder.paymentMethod}}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="modal-actions">
+          <button class="modal-action-btn secondary" (click)="closeOrderDetails()">
+            Close
+          </button>
+          <button class="modal-action-btn primary" (click)="reorder(selectedOrder)" *ngIf="selectedOrder.status==='delivered'">
+            <ion-icon name="refresh-outline"></ion-icon>
+            Reorder
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADDRESS FORM MODAL -->
+  <div class="modal-overlay" *ngIf="showAddressForm" (click)="closeAddressForm()">
+    <div class="modal-content address-form-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{isEditingAddress ? 'Edit Address' : 'Add New Address'}}</h2>
+        <button class="close-modal-btn" (click)="closeAddressForm()">
+          <ion-icon name="close"></ion-icon>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <form class="address-form">
+          <!-- Label -->
+          <div class="form-group">
+            <label>Label</label>
+            <select [(ngModel)]="addressForm.label" name="label" class="form-input">
+              <option value="">Select Label</option>
+              <option value="Home">Home</option>
+              <option value="Work">Work</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <!-- Recipient Name -->
+          <div class="form-group">
+            <label>Recipient Name *</label>
+            <input type="text" [(ngModel)]="addressForm.recipientName" name="recipientName" 
+                   class="form-input" placeholder="Full name" />
+            <span class="error-text" *ngIf="addressFormErrors.recipientName">{{addressFormErrors.recipientName}}</span>
+          </div>
+
+          <!-- Phone Number -->
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" [(ngModel)]="addressForm.phoneNumber" name="phoneNumber" 
+                   class="form-input" placeholder="+63 912 345 6789" />
+            <span class="error-text" *ngIf="addressFormErrors.phoneNumber">{{addressFormErrors.phoneNumber}}</span>
+          </div>
+
+          <!-- Street Address -->
+          <div class="form-group">
+            <label>Street Address *</label>
+            <input type="text" [(ngModel)]="addressForm.street" name="street" 
+                   class="form-input" placeholder="House/Unit No., Street Name" />
+            <span class="error-text" *ngIf="addressFormErrors.street">{{addressFormErrors.street}}</span>
+          </div>
+
+          <!-- Barangay -->
+          <div class="form-group">
+            <label>Barangay *</label>
+            <input type="text" [(ngModel)]="addressForm.barangay" name="barangay" 
+                   class="form-input" placeholder="Barangay name" />
+            <span class="error-text" *ngIf="addressFormErrors.barangay">{{addressFormErrors.barangay}}</span>
+          </div>
+
+          <!-- City and Province -->
+          <div class="form-row">
+            <div class="form-group">
+              <label>City *</label>
+              <input type="text" [(ngModel)]="addressForm.city" name="city" 
+                     class="form-input" placeholder="City" />
+              <span class="error-text" *ngIf="addressFormErrors.city">{{addressFormErrors.city}}</span>
+            </div>
+            
+            <div class="form-group">
+              <label>Province *</label>
+              <select [(ngModel)]="addressForm.province" name="province" class="form-input">
+                <option value="Metro Manila">Metro Manila</option>
+                <option value="Cavite">Cavite</option>
+                <option value="Laguna">Laguna</option>
+                <option value="Rizal">Rizal</option>
+                <option value="Bulacan">Bulacan</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Postal Code -->
+          <div class="form-group">
+            <label>Postal Code *</label>
+            <input type="text" [(ngModel)]="addressForm.postalCode" name="postalCode" 
+                   class="form-input" placeholder="1234" maxlength="4" />
+            <span class="error-text" *ngIf="addressFormErrors.postalCode">{{addressFormErrors.postalCode}}</span>
+          </div>
+
+          <!-- Landmark -->
+          <div class="form-group">
+            <label>Landmark (Optional)</label>
+            <input type="text" [(ngModel)]="addressForm.landmark" name="landmark" 
+                   class="form-input" placeholder="Nearby landmark" />
+          </div>
+
+          <!-- Set as Default -->
+          <div class="form-group checkbox-group">
+            <ion-checkbox [(ngModel)]="addressForm.isDefault" name="isDefault"></ion-checkbox>
+            <label>Set as default address</label>
+          </div>
+        </form>
+
+        <!-- Action Buttons -->
+        <div class="modal-actions">
+          <button class="modal-action-btn secondary" (click)="closeAddressForm()">
+            Cancel
+          </button>
+          <button class="modal-action-btn primary" (click)="saveAddress()">
+            <ion-icon name="checkmark"></ion-icon>
+            {{isEditingAddress ? 'Update Address' : 'Save Address'}}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMERA MODAL -->
+  <div class="camera-modal" *ngIf="showCameraModal">
+    <div class="camera-modal-content">
+      <div class="camera-header">
+        <h2>Take Photo</h2>
+        <button class="close-camera-btn" (click)="closeCamera()">
+          <ion-icon name="close"></ion-icon>
+        </button>
+      </div>
+      
+      <div class="camera-preview-container">
+        <video id="camera-preview" 
+               autoplay 
+               playsinline
+               muted
+               style="width: 100%; height: 100%; 
+                      object-fit: cover; 
+                      transform: scaleX(-1); 
+                      border-radius: 12px;">
+        </video>
+      </div>
+      
+      <div class="camera-controls">
+        <button class="capture-btn" (click)="capturePhoto()">
+          <ion-icon name="camera"></ion-icon>
+          <span>Capture</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+</ion-content>
